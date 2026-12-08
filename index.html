@@ -10,23 +10,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
+    <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            // 致敬 2027 D&ESTIVAL : THE 15/15 官方海報配色
             cream: '#F5F0FF',       // 柔霧丁香淺紫底
             oatmeal: '#EBE3FF',     // 夢幻淡紫區塊
             latte: '#CFC3F0',       // 淡紫羅蘭細框線
             espresso: '#1B1663',    // 海報主標題深寶藍／午夜靛紫
             mocha: '#544E82',       // 柔和藍紫副文字
-            destiBlue: '#49B6F5',   // 冰晶天藍（銀赫內搭＆海報底部光暈）
-            destiPink: '#D972FF',   // 霓虹丁香紫（海報背景主調）
-            destiCoral: '#F26D6D',  // 珊瑚紅（銀赫背心）
+            destiBlue: '#49B6F5',   // 冰晶天藍
+            destiPink: '#D972FF',   // 霓虹丁香紫
+            destiCoral: '#F26D6D',  // 珊瑚紅
             destiPurple: '#8B6CE6', // 皇家紫羅蘭
-            evaGreen: '#4EA885',    // 清新薄荷綠（長榮航空）
-            posterGold: '#F4C93B',  // 閃耀亮黃（東海羽絨外套）
+            evaGreen: '#4EA885',    // 薄荷綠
+            posterGold: '#F4C93B',  // 閃耀亮黃
           },
           fontFamily: {
             sans: ['"Noto Sans TC"', 'sans-serif'],
@@ -39,23 +38,22 @@
   </script>
   <style>
     :root {
-      --bg-lilac: #F5F0FF;
-      --bg-ice: #E9F4FF;
-      --border-violet: #CFC3F0;
-      --ink-royal: #1B1663;
-      --ink-muted: #544E82;
+      --bg-cream: #F5F0FF;
+      --bg-oatmeal: #EBE3FF;
+      --border-latte: #CFC3F0;
+      --ink-espresso: #1B1663;
+      --ink-mocha: #544E82;
     }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-lilac);
-      color: var(--ink-royal);
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
       font-family: 'Noto Sans TC', sans-serif;
     }
 
     body {
-      color: var(--ink-royal);
-      /* 呼應海報從丁香粉紫漸層至冰晶藍的夢幻舞台光暈，並點綴煙火光點 */
+      color: var(--ink-espresso);
       background:
         radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.85) 0 2px, transparent 3px),
         radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.8) 0 2.5px, transparent 4px),
@@ -66,7 +64,6 @@
       overflow-x: hidden;
     }
 
-    /* 夢幻演唱會票卡質感 */
     .cafe-card {
       background-color: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
@@ -81,11 +78,10 @@
       border-radius: 16px;
     }
 
-    /* 拍立得相框質感（融入海報紫藍光暈陰影） */
     .polaroid-frame {
       background-color: #FFFFFF;
       border: 1px solid #CFC3F0;
-      padding: 12px 12px 22px 12px;
+      padding: 12px 12px 24px 12px;
       border-radius: 8px;
       box-shadow: 0 16px 34px -6px rgba(68, 44, 158, 0.20), 0 4px 12px -2px rgba(73, 182, 245, 0.14);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -95,7 +91,6 @@
       transform: rotate(0deg) translateY(-2px);
     }
 
-    /* 半透明紫羅蘭紙膠帶裝飾 */
     .washi-tape {
       position: absolute;
       top: -11px;
@@ -110,7 +105,6 @@
       z-index: 10;
     }
 
-    /* 微浮動輕柔按鈕 */
     .cafe-btn {
       border: 1px solid #CFC3F0;
       border-radius: 9999px;
@@ -128,7 +122,6 @@
       transform: translateY(0px);
     }
 
-    /* 日期頁籤切換 */
     .day-tab {
       border: 1px solid #CFC3F0;
       border-radius: 14px;
@@ -172,6 +165,7 @@
       .cafe-btn, .day-tab, .polaroid-frame { transition: none !important; transform: none !important; }
     }
   </style>
+
 </head>
 <body class="min-h-screen pb-16 selection:bg-destiPink/30 selection:text-espresso">
 
@@ -1281,71 +1275,62 @@
           }
         ]
       },
-      {
+            {
         dayLabel: 'Day 3',
         dateLabel: '1/11 (一)',
         fullTitle: 'Day 3｜01/11 (週一)',
         badge: '5 人 → 送別袖返台',
         badgeStyle: 'bg-destiCoral/20 text-espresso border-destiCoral/40',
-        summary: '一早 Bisabeol 黃豆芽湯飯 ＋ 東海哈魯咖啡 ＋ 縫隙拉麵 聖水店 ＋ MUSINSA・On 跑鞋 ＋ 建大鼠兔咖啡，晚間送別「袖」赴機場返台。',
+        summary: '演唱會隔天一早先搶排東海哈魯咖啡號碼牌 ➔ 中午縫隙拉麵 聖水店 ➔ MUSINSA・On 跑鞋 ➔ 晚餐 Bisabeol 黃豆芽湯飯 ➔ 建大鼠兔咖啡＋送別「袖」返台。',
         events: [
           {
-            time: '08:45',
+            time: '09:15',
             title: '出發前往聖水洞（車程約 15 分鐘）',
             transports: [{ label: '🚇 地鐵5號線→2號線', style: 'bg-destiBlue/15 border-destiBlue/35' }],
             mustVisit: false,
             desc: '「青丘站」搭 5 號線（1 站）至「東大門歷史文化公園站」，轉 2 號線（4 站）至「聖水站」。'
           },
           {
-            time: '09:00',
-            title: '🍚 早餐必吃：「Bisabeol 全州黃豆芽湯飯（비사벌전주콩나물국밥）」',
-            transports: [{ label: '🚶 聖水洞步行', style: 'bg-oatmeal border-latte' }],
-            mustVisit: true,
-            desc: '地址：서울 성동구 성수동1가 656-448。趁早避開中午排隊人潮，5 人一起喝熱騰騰的黃豆芽湯飯暖胃！'
-          },
-          {
-            time: '10:00',
+            time: '09:45',
             title: '第一波衝刺：李東海「HARU COFFEE HOUSE（하루커피하우스）」',
             transports: [{ label: '🚶 步行', style: 'bg-oatmeal border-latte' }],
             mustVisit: true,
-            desc: '排隊／抽號碼牌喝東海咖啡（讓今天返台的 袖 也能喝到）。'
+            desc: '演唱會隔天預計排隊人潮較多，一早直接先衝開門前排隊／抽號碼牌（讓今天返台的 袖 也能喝到）！'
           },
           {
-            time: '12:30',
+            time: '12:00',
             title: '🍜 午餐必吃：「縫隙拉麵 聖水店（틈새라면 성수점）」',
             transports: [{ label: '🚶 聖水商圈步行', style: 'bg-oatmeal border-latte' }],
             mustVisit: true,
             desc: '地址：서울 성동구 성수일로 11-1（就在聖水商圈內步行即達），5 人一起吃招牌辣拉麵＋小紫菜包飯。'
           },
           {
-            time: '14:00',
+            time: '13:30',
             title: '🛍️ 聖水潮流購物：「MUSINSA MEGASTORE 聖水」＆「On 跑鞋選物店」',
             transports: [{ label: '🚶 聖水洞逛街', style: 'bg-oatmeal border-latte' }],
             mustVisit: false,
             desc: '逛大型旗艦店 MUSINSA MEGASTORE 聖水（서울 성동구 성수이로 62）與大林倉庫店；想看 On 跑鞋 可順路逛演武場街 TOM GREYHOUND 聖水店 或 Goodrunner Company 聖水店。'
           },
           {
-            time: '16:30',
-            title: '前往建大商圈：逛街晚餐 ＋ 藝聲「Mouse Rabbit Coffee（鼠兔咖啡廳）」',
-            transports: [
-              { label: '🚇 地鐵2號線(2站5分)', style: 'bg-destiBlue/15 border-destiBlue/35' },
-              { label: '🚶 步行', style: 'bg-oatmeal border-latte' }
-            ],
+            time: '17:00',
+            title: '🍚 晚餐必吃：「Bisabeol 全州黃豆芽湯飯（비사벌전주콩나물국밥）」',
+            transports: [{ label: '🚶 聖水洞步行', style: 'bg-oatmeal border-latte' }],
             mustVisit: true,
-            desc: '搭 2 號線僅 2 站（車程 5 分鐘）至「建大入口站」，逛建大美食街吃晚餐 → 藝聲 「Mouse Rabbit Coffee（鼠兔咖啡廳，營業至 23:00）」 喝飲料打卡。'
+            desc: '地址：서울 성동구 성수동1가 656-448。傍晚先在聖水享用熱騰騰的全州黃豆芽湯飯暖胃（出發前可在 Naver Map 確認當晚營業時段）。'
           },
           {
-            time: '晚間時段',
-            title: '✈️ 送別「袖」返台',
+            time: '18:30',
+            title: '前往建大「Mouse Rabbit Coffee（鼠兔咖啡廳）」＋ ✈️ 送別「袖」返台',
             transports: [
-              { label: '🚇 地鐵5號線', style: 'bg-destiBlue/15 border-destiBlue/35' },
+              { label: '🚇 地鐵2號線(2站5分)', style: 'bg-destiBlue/15 border-destiBlue/35' },
               { label: '🚄 AREX快線', style: 'bg-destiCoral/15 border-destiCoral/35' }
             ],
-            mustVisit: false,
-            desc: '視 袖 訂到的晚班機時間（建議抓起飛前 3.5 小時從市區出發），回青丘站民宿拿行李搭 5 號線轉 AREX 前往仁川機場。'
+            mustVisit: true,
+            desc: '從聖水站搭 2 號線僅 2 站（車程 5 分鐘）至「建大入口站」，逛建大商圈並前往藝聲「Mouse Rabbit Coffee（鼠兔咖啡廳，營業至 23:00）」喝飲料打卡。\n✈️ 送別「袖」返台：視 袖 訂到的晚班機時間（建議抓起飛前 3.5 小時從市區出發），回青丘站民宿拿行李搭 5 號線轉 AREX 前往仁川機場。'
           }
         ]
       },
+
       {
         dayLabel: 'Day 4',
         dateLabel: '1/12 (二)',
