@@ -670,7 +670,7 @@
         <span class="px-2 py-0.5 rounded-full bg-destiBlue/15 text-espresso border border-destiBlue/30">🚇 地鐵</span>
         <span class="px-2 py-0.5 rounded-full bg-destiCoral/15 text-espresso border border-destiCoral/30">🚄 AREX快線</span>
         <span class="px-2 py-0.5 rounded-full bg-destiPink/15 text-espresso border border-destiPink/30">🚌 機場巴士</span>
-        <span class="px-2 py-0.5 rounded-full bg-destiPurple/15 text-espresso border border-destiPurple/30">🚕 計程車</span>
+        <span class="px-2 py-0.5 rounded-full bg-destiPurple/15 text-espresso border border-destiPurple/30">🚐 專車包車</span>
         <span class="px-2 py-0.5 rounded-full bg-oatmeal text-espresso border border-latte">🚶 步行</span>
       </div>
 
@@ -682,7 +682,7 @@
       <div class="flex items-start justify-between gap-2">
         <div>
           <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">當地代辦清單</h2>
-          <p class="text-xs text-mocha mt-0.5">訂房確認、預約刷具、換錢與退稅任務提醒</p>
+          <p class="text-xs text-mocha mt-0.5">包車預訂、訂房確認、預約刷具與換錢退稅任務提醒</p>
         </div>
         <button id="reset-checklist-btn" type="button" class="cafe-btn bg-cream px-3 py-1 text-xs text-mocha hover:text-espresso shrink-0">
           重設
@@ -692,7 +692,7 @@
       <div class="space-y-1.5">
         <div class="flex justify-between text-xs text-mocha">
           <span>任務進度</span>
-          <span id="checklist-progress-text" class="font-medium text-espresso">0 / 8 項完成</span>
+          <span id="checklist-progress-text" class="font-medium text-espresso">0 / 9 項完成</span>
         </div>
         <div class="w-full h-2 bg-oatmeal rounded-full overflow-hidden">
           <div id="checklist-progress-bar" class="h-full bg-espresso rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -814,6 +814,14 @@
             <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 마포구 서교동 355-13</div>
           </div>
           <button type="button" onclick="copyText('서울 마포구 서교동 355-13', '已複製肉夢弘大總店地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-medium text-espresso shrink-0 hover:bg-oatmeal">複製</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+          <div class="min-w-0">
+            <div class="text-[11px] text-mocha">Day 3 聖水 Bisabeol 全州黃豆芽湯飯</div>
+            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 성수동1가 656-448</div>
+          </div>
+          <button type="button" onclick="copyText('서울 성동구 성수동1가 656-448', '已複製 Bisabeol 黃豆芽湯飯地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-medium text-espresso shrink-0 hover:bg-oatmeal">複製</button>
         </div>
 
         <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
@@ -1175,7 +1183,7 @@
     }
 
     // ============================================================
-    // 3. 每日行程資料（完整最新定案版）
+    // 3. 每日行程資料（含 Day 2 專車包車互動均分計算機）
     // ============================================================
     const itineraryData = [
       {
@@ -1227,61 +1235,70 @@
         dayLabel: 'Day 2',
         dateLabel: '1/10 (日)',
         fullTitle: 'Day 2｜01/10 (週日)',
-        badge: '全員 5 人 · D&E 15週年演唱會 ➔ 弘大肉夢慶功烤肉',
+        badge: '全員 5 人 · D&E 15週年演唱會 ➔ 專車直奔弘大肉夢慶功',
         badgeStyle: 'bg-destiPink/20 text-espresso border-destiPink/40',
-        summary: '全員 5 人前往仁川 INSPIRE Arena 參加 D&E 15 週年演唱會（16:00–19:00），散場搭 AREX 直奔弘大吃「肉夢 弘大總店」慶功烤肉！',
+        summary: '全員 5 人前往仁川 INSPIRE Arena 參加 D&E 15 週年演唱會（16:00–19:00），散場直接搭 1～6 人座包車專車直達弘大「肉夢 弘大總店」門口慶功！',
         events: [
           {
             time: '10:30',
-            title: '青丘站／新堂站附近吃平價紫菜包飯或超商早餐',
+            title: '起床吃早餐：青丘站／新堂站附近吃平價紫菜包飯或樓下 GS25 超商',
             transports: [{ label: '🚶 步行', style: 'bg-oatmeal border-latte' }],
             mustVisit: false,
-            desc: '睡飽後在青丘站／新堂站附近吃平價紫菜包飯或超商早餐。'
+            desc: '睡飽後在青丘站／新堂站附近吃平價紫菜包飯或樓下 GS25 超商早餐。'
           },
           {
             time: '11:30',
-            title: '出發前往仁川（總車程約 75 分鐘）',
+            title: '出發前往仁川會場（總車程約 75 分鐘）',
             transports: [
               { label: '🚇 地鐵5號線', style: 'bg-destiBlue/15 border-destiBlue/30' },
               { label: '🚄 AREX普通車', style: 'bg-destiCoral/15 border-destiCoral/30' },
               { label: '🚌 免費接駁車', style: 'bg-destiPink/15 border-destiPink/30' }
             ],
             mustVisit: false,
-            desc: '「青丘站」搭 地鐵 5 號線（4 站／約 10 分鐘）至「孔德站」→ 站內轉乘 AREX 普通車（約 50 分鐘）至「仁川機場 T1」→ 1 樓 2C 或 14C 站牌搭 INSPIRE 免費接駁巴士（約 15 分鐘，0 元）。'
+            desc: '從「青丘站」搭 地鐵 5 號線（4 站／約 10 分鐘）至「孔德站」→ 站內轉乘 機場快線（AREX 普通車）（約 50 分鐘）至「仁川機場 T1」→ 1 樓 2C 或 14C 站牌搭 INSPIRE 免費接駁巴士（約 15 分鐘，0 元）。'
           },
           {
             time: '13:00 - 15:30',
-            title: '場外領周邊、收集免費應援小卡手幅、5 人大合照',
+            title: '場外應援時間：領官方周邊、收集免費應援小卡與手幅、5 人大合照',
             transports: [{ label: '🚶 步行', style: 'bg-oatmeal border-latte' }],
             mustVisit: false,
-            desc: '提前抵達會場領取官方周邊、收集免費應援小卡手幅、拍下 5 人大合照。'
+            desc: '領官方周邊、收集免費應援小卡與手幅、5 人大合照。'
           },
           {
             time: '16:00 - 19:00',
             title: '🔥 D&E 15週年演唱會！（仁川 INSPIRE Arena）',
             transports: [],
             mustVisit: true,
-            desc: '仁川 INSPIRE Arena（15,000 人大型場館，演出約 2.5–3 小時）！揮舞寶藍手燈盡情應援！'
+            desc: '全場 15,000 人大型場館，16:00 準時開演（韓團大型演出時長約 2.5～3 小時）。揮舞寶藍手燈盡情應援！'
           },
           {
-            time: '19:00 - 21:00',
-            title: '萬人散場直奔弘大（總車程約 90–105 分鐘）',
-            transports: [
-              { label: '🚌 免費接駁車', style: 'bg-destiPink/15 border-destiPink/30' },
-              { label: '🚄 AREX免轉車直達', style: 'bg-destiCoral/15 border-destiCoral/30' }
-            ],
+            time: '19:00 - 19:30',
+            title: '萬人散場出館 ＋ 與包車司機會合（預留 30 分鐘緩衝）',
+            transports: [{ label: '🚶 步行至集合點', style: 'bg-oatmeal border-latte' }],
             mustVisit: false,
-            desc: '出館排隊搭 INSPIRE 免費接駁巴士（或 5 人分乘 2 台計程車）回仁川 T1（約 19:45–20:00 抵達 T1）→ 搭 AREX 普通車免轉車直達「弘大入口站」（車程 52 分鐘）。'
+            desc: '15,000 人同時離場，步行出館前往司機提前告知的場外集合點（司機會在演唱會結束前於場外等候）。'
           },
           {
-            time: '21:00',
-            title: '🍖 5 人慶功晚餐：「肉夢 弘大總店（육몽 홍대본점）」',
-            transports: [
-              { label: '🚶 弘大站步行6分', style: 'bg-oatmeal border-latte' },
-              { label: '🚇 末班地鐵2號線', style: 'bg-destiBlue/15 border-destiBlue/30' }
-            ],
+            time: '19:30 - 20:30',
+            title: '🚐 5 人包車專車直達弘大（車程約 50–60 分鐘）',
+            transports: [{ label: '🚐 1~6人座專車包車', style: 'bg-destiPurple/20 border-destiPurple/40' }],
             mustVisit: true,
-            desc: '地址：서울 마포구 서교동 355-13（弘大入口站步行 6 分鐘，營業至 24:00，全程專人代烤，豬五花、梅花肉與牛肋條一次滿足）。\n⚠️ 末班車提醒：23:15 前結帳離開，從弘大入口站搭 地鐵 2 號線一班車直達「新堂站」（約 22 分鐘，末班車約 23:45），步行 8 分鐘或轉 1 站 6 號線回青丘站民宿。'
+            showCharterCalc: true,
+            desc: '• 包車方案明細：1～6 人座（最多可放 6 件大型行李）單趟 120,000 韓元 ＋ 非仁川機場直達進市區加價 20,000 韓元 ＝ 總計 140,000 韓元（5 人平分每人約 28,000 韓元／約台幣 650 元）。\n• 設定下車點：直接送達「肉夢 弘大總店（서울 마포구 서교동 355-13）」門口，免排接駁車、免扛應援物轉乘地鐵！'
+          },
+          {
+            time: '20:30',
+            title: '🍖 5 人歡樂晚餐：「肉夢 弘大總店（육몽 홍대본점）」',
+            transports: [{ label: '🚶 下車即達門口', style: 'bg-oatmeal border-latte' }],
+            mustVisit: true,
+            desc: '• 地址：서울 마포구 서교동 355-13（營業至 24:00，時間非常充裕）。\n• 餐飲亮點：全程專人代烤免動手，一次享受厚切豬五花、梅花肉與牛肋條，大口吃肉慶祝演唱會成功！'
+          },
+          {
+            time: '約 23:00',
+            title: '回青丘站民宿休息（車程約 25 分鐘）',
+            transports: [{ label: '🚇 地鐵2號線直達新堂', style: 'bg-destiBlue/15 border-destiBlue/30' }],
+            mustVisit: false,
+            desc: '⚠️ 末班車提醒：建議 23:15 前結帳離開，步行 6 分鐘至「弘大入口站」搭 地鐵 2 號線（綠線） 一班車直達「新堂站」（約 22 分鐘，末班車約 23:45），再步行 8 分鐘或轉 1 站 6 號線即回到青丘站民宿。'
           }
         ]
       },
@@ -1291,31 +1308,38 @@
         fullTitle: 'Day 3｜01/11 (週一)',
         badge: '5 人 → 送別袖返台',
         badgeStyle: 'bg-destiCoral/15 text-espresso border-destiCoral/30',
-        summary: '早衝東海哈魯 ＋ 縫隙拉麵 聖水店 ＋ MUSINSA MEGASTORE・On 跑鞋 ＋ 建大美食＆鼠兔咖啡，晚間送別「袖」赴機場返台。',
+        summary: '一早 Bisabeol 黃豆芽湯飯 ＋ 東海哈魯咖啡 ＋ 縫隙拉麵 聖水店 ＋ MUSINSA・On 跑鞋 ＋ 建大鼠兔咖啡，晚間送別「袖」赴機場返台。',
         events: [
           {
-            time: '09:15',
+            time: '08:45',
             title: '出發前往聖水洞（車程約 15 分鐘）',
             transports: [{ label: '🚇 地鐵5號線→2號線', style: 'bg-destiBlue/15 border-destiBlue/30' }],
             mustVisit: false,
             desc: '「青丘站」搭 5 號線（1 站）至「東大門歷史文化公園站」，轉 2 號線（4 站）至「聖水站」。'
           },
           {
-            time: '09:45',
+            time: '09:00',
+            title: '🍚 早餐必吃：「Bisabeol 全州黃豆芽湯飯（비사벌전주콩나물국밥）」',
+            transports: [{ label: '🚶 聖水洞步行', style: 'bg-oatmeal border-latte' }],
+            mustVisit: true,
+            desc: '地址：서울 성동구 성수동1가 656-448。趁早避開中午排隊人潮，5 人一起喝熱騰騰的黃豆芽湯飯暖胃！'
+          },
+          {
+            time: '10:00',
             title: '第一波衝刺：李東海「HARU COFFEE HOUSE（하루커피하우스）」',
             transports: [{ label: '🚶 步行', style: 'bg-oatmeal border-latte' }],
             mustVisit: true,
-            desc: '一早開門前先排隊／抽號碼牌（讓今天返台的 袖 也能喝到）。'
+            desc: '排隊／抽號碼牌喝東海咖啡（讓今天返台的 袖 也能喝到）。'
           },
           {
-            time: '12:00',
+            time: '12:30',
             title: '🍜 午餐必吃：「縫隙拉麵 聖水店（틈새라면 성수점）」',
             transports: [{ label: '🚶 聖水商圈步行', style: 'bg-oatmeal border-latte' }],
             mustVisit: true,
             desc: '地址：서울 성동구 성수일로 11-1（就在聖水商圈內步行即達），5 人一起吃招牌辣拉麵＋小紫菜包飯。'
           },
           {
-            time: '13:30',
+            time: '14:00',
             title: '🛍️ 聖水潮流購物：「MUSINSA MEGASTORE 聖水」＆「On 跑鞋選物店」',
             transports: [{ label: '🚶 聖水洞逛街', style: 'bg-oatmeal border-latte' }],
             mustVisit: false,
@@ -1347,9 +1371,9 @@
         dayLabel: 'Day 4',
         dateLabel: '1/12 (二)',
         fullTitle: 'Day 4｜01/12 (週二)',
-        badge: '4 人分組 ➔ 奉恩寺 ➔ 黃豆芽飯 ➔ 明洞 ➔ 東大門夜購',
+        badge: '4 人分組 ➔ 奉恩寺 ➔ 明洞 ➔ 東大門夜購',
         badgeStyle: 'bg-destiPurple/15 text-espresso border-destiPurple/30',
-        summary: '上午分組，11:30 奉恩寺 4 人會合 ➔ COEX 現代屋黃豆芽飯＆星空圖書館 ➔ 明洞 chaakan・12層大創・MUSINSA ➔ 東大門夜購＋陳玉華一隻雞！',
+        summary: '上午分組，11:30 奉恩寺 4 人會合 ➔ COEX 星空圖書館＆美食街午餐 ➔ 明洞 chaakan・12層大創・MUSINSA ➔ 東大門夜購＋陳玉華一隻雞！',
         events: [
           {
             time: '09:30 - 11:30',
@@ -1367,10 +1391,10 @@
           },
           {
             time: '12:30',
-            title: '🍚 午餐必吃「黃豆芽飯（現代屋 현대옥 COEX 商城店）」＋ 拍星空圖書館',
+            title: 'COEX 星空圖書館拍照 ＋ 地下美食街午餐',
             transports: [{ label: '🚶 步行', style: 'bg-oatmeal border-latte' }],
-            mustVisit: true,
-            desc: '過馬路進 COEX Mall 吹暖氣拍免費「星空圖書館」，4 人一起享用全州名店「現代屋」熱騰騰的黃豆芽湯飯／涼拌黃豆芽飯，爽口解膩！'
+            mustVisit: false,
+            desc: '過馬路進 COEX Mall 吹暖氣拍免費「星空圖書館」，並在地下美食街享用午餐。'
           },
           {
             time: '14:30',
@@ -1500,6 +1524,110 @@
 
     let activeDayIndex = 0;
 
+    // 內嵌包車均分計算機的 HTML 模板
+    function getCharterCalculatorHtml() {
+      return `
+        <div class="mt-3 bg-white border border-latte rounded-xl p-3.5 space-y-3 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-latte/70 pb-2">
+            <span class="text-xs font-bold text-espresso">🧮 包車費用互動均分計算機</span>
+            <span class="text-[11px] text-mocha">即時試算每人韓元＆台幣</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <div>
+              <label for="charter-base" class="block text-[11px] text-mocha mb-1">基本車資 (KRW)</label>
+              <input id="charter-base" type="number" step="1000" value="120000" oninput="calcCharterSplit()"
+                     class="w-full bg-cream border border-latte rounded-lg px-2.5 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+            </div>
+            <div>
+              <label for="charter-extra" class="block text-[11px] text-mocha mb-1">進市區加價 (KRW)</label>
+              <input id="charter-extra" type="number" step="1000" value="20000" oninput="calcCharterSplit()"
+                     class="w-full bg-cream border border-latte rounded-lg px-2.5 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label for="charter-rate" class="block text-[11px] text-mocha mb-1">韓元匯率 (1 TWD = ? KRW)</label>
+              <input id="charter-rate" type="number" step="0.1" value="43" oninput="calcCharterSplit()"
+                     class="w-full bg-cream border border-latte rounded-lg px-2.5 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+            </div>
+          </div>
+
+          <!-- 分攤人數快選按鈕 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-mocha font-medium">分攤人數（1~6人座）：</span>
+            <div id="charter-people-btns" class="flex items-center gap-1.5">
+              ${[2, 3, 4, 5, 6].map(n => `
+                <button type="button" data-people="${n}" onclick="setCharterPeople(${n})"
+                        class="charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors ${n === 5 ? 'bg-espresso text-cream border-espresso' : 'bg-cream text-espresso border-latte hover:bg-oatmeal'}">
+                  ${n}人
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 試算結果看板 -->
+          <div class="bg-oatmeal/75 border border-latte rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] text-mocha">包車總金額：<strong id="charter-total-krw" class="text-espresso">140,000 韓元</strong></div>
+              <div class="text-sm sm:text-base font-bold text-espresso mt-0.5">
+                每人分攤：<span id="charter-per-krw" class="font-editorial text-lg text-espresso">28,000</span> 韓元
+                <span class="text-xs font-normal text-mocha">（約台幣 <strong id="charter-per-twd" class="text-espresso">651</strong> 元）</span>
+              </div>
+            </div>
+            <button type="button" onclick="copyCharterSummary()"
+                    class="cafe-btn bg-espresso text-cream px-3 py-1.5 text-xs font-medium shrink-0 hover:bg-espresso/90">
+              複製分帳明細
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    let charterPeopleCount = 5;
+
+    function setCharterPeople(n) {
+      charterPeopleCount = n;
+      document.querySelectorAll('.charter-ppl-btn').forEach(btn => {
+        const btnN = Number(btn.getAttribute('data-people'));
+        if (btnN === n) {
+          btn.className = 'charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors bg-espresso text-cream border-espresso';
+        } else {
+          btn.className = 'charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors bg-cream text-espresso border-latte hover:bg-oatmeal';
+        }
+      });
+      calcCharterSplit();
+    }
+
+    function calcCharterSplit() {
+      const baseEl = document.getElementById('charter-base');
+      const extraEl = document.getElementById('charter-extra');
+      const rateEl = document.getElementById('charter-rate');
+      if (!baseEl || !extraEl || !rateEl) return;
+
+      const base = Math.max(0, Number(baseEl.value) || 0);
+      const extra = Math.max(0, Number(extraEl.value) || 0);
+      const rate = Math.max(1, Number(rateEl.value) || 43);
+
+      const totalKrw = base + extra;
+      const perKrw = Math.round(totalKrw / charterPeopleCount);
+      const perTwd = Math.round(perKrw / rate);
+
+      document.getElementById('charter-total-krw').textContent = `${totalKrw.toLocaleString()} 韓元`;
+      document.getElementById('charter-per-krw').textContent = perKrw.toLocaleString();
+      document.getElementById('charter-per-twd').textContent = perTwd.toLocaleString();
+    }
+
+    function copyCharterSummary() {
+      const base = Math.max(0, Number(document.getElementById('charter-base')?.value) || 0);
+      const extra = Math.max(0, Number(document.getElementById('charter-extra')?.value) || 0);
+      const rate = Math.max(1, Number(document.getElementById('charter-rate')?.value) || 43);
+      const totalKrw = base + extra;
+      const perKrw = Math.round(totalKrw / charterPeopleCount);
+      const perTwd = Math.round(perKrw / rate);
+
+      const summary = `🚐 01/10 仁川 INSPIRE ➔ 弘大肉夢 包車分帳明細：基本 ${base.toLocaleString()} + 加價 ${extra.toLocaleString()} = 總計 ${totalKrw.toLocaleString()} 韓元，${charterPeopleCount} 人平分每人 ${perKrw.toLocaleString()} 韓元（約台幣 ${perTwd.toLocaleString()} 元）`;
+      copyText(summary, '已複製包車分帳明細！');
+    }
+
     function renderItinerary(index) {
       activeDayIndex = index;
       const tabsContainer = document.getElementById('day-tabs');
@@ -1537,6 +1665,8 @@
           ? `<span class="px-2.5 py-0.5 rounded-full bg-espresso text-cream text-[11px] font-medium inline-flex items-center gap-1">★ 必去</span>`
           : '';
 
+        const calcHtml = ev.showCharterCalc ? getCharterCalculatorHtml() : '';
+
         return `
           <div class="relative pl-6 ${isLast ? '' : 'pb-6'}">
             ${isLast ? '' : '<div class="absolute left-[5px] top-3 bottom-0 w-[1px] bg-latte"></div>'}
@@ -1550,6 +1680,7 @@
               </div>
               <h3 class="text-sm sm:text-base font-bold leading-snug text-espresso">${ev.title}</h3>
               <p class="text-xs sm:text-sm leading-relaxed text-mocha mt-1 whitespace-pre-line">${ev.desc}</p>
+              ${calcHtml}
             </div>
           </div>
         `;
@@ -1567,6 +1698,10 @@
           ${eventsHtml}
         </div>
       `;
+
+      if (day.events.some(e => e.showCharterCalc)) {
+        calcCharterSplit();
+      }
     }
 
     // ============================================================
@@ -1655,16 +1790,17 @@
     // ============================================================
     // 5. 當地代辦清單（任務事項）
     // ============================================================
-    const STORAGE_KEY = 'dne_seoul_2027_5members_tasks_v3';
+    const STORAGE_KEY = 'dne_seoul_2027_5members_tasks_v4';
     const defaultChecklist = [
       { id: 'c0', text: '【袖】購買 2027/01/11 (一) 返台回程機票（建議選晚班機，白天可完整參與聖水與建大行程）' },
-      { id: 'c1', text: '【豆、袖、忙】01/08–01/09 提前抵達向房東確認青丘站民宿門鎖密碼、暖氣與電梯出口' },
-      { id: 'c2', text: '【豆】協助私訊房東確認 01/14 退房暫放行李' },
-      { id: 'c3', text: '【令】預約 01/13 弘大 Revoir Custom Brush 訂製刷具時段 (IG)' },
-      { id: 'c4', text: '【全員】下載必備 App：Naver Map、Uber / Kakao T、CatchTable' },
-      { id: 'c5', text: '【全員】準備韓元現金（奉恩寺買十二生肖手鍊、東大門攤位）' },
-      { id: 'c6', text: '【全員】準備 T-money 交通卡並儲值滿 17,000 韓元以上（搭深夜巴士 N6002 與地鐵）' },
-      { id: 'c7', text: '【全員】開通海外信用卡回饋與國外提款密碼（明洞換錢、購物退稅用）' }
+      { id: 'c1', text: '【全員】預訂 01/10 19:30 仁川 INSPIRE 散場 ➔ 弘大肉夢總店 1～6 人座包車並確認場外集合點' },
+      { id: 'c2', text: '【豆、袖、忙】01/08–01/09 提前抵達向房東確認青丘站民宿門鎖密碼、暖氣與電梯出口' },
+      { id: 'c3', text: '【豆】協助私訊房東確認 01/14 退房暫放行李' },
+      { id: 'c4', text: '【令】預約 01/13 弘大 Revoir Custom Brush 訂製刷具時段 (IG)' },
+      { id: 'c5', text: '【全員】下載必備 App：Naver Map、Uber / Kakao T、CatchTable' },
+      { id: 'c6', text: '【全員】準備韓元現金（奉恩寺買十二生肖手鍊、東大門攤位、包車尾款）' },
+      { id: 'c7', text: '【全員】準備 T-money 交通卡並儲值滿 17,000 韓元以上（搭深夜巴士 N6002 與地鐵）' },
+      { id: 'c8', text: '【全員】開通海外信用卡回饋與國外提款密碼（明洞換錢、購物退稅用）' }
     ];
 
     function loadCheckedState() {
