@@ -174,26 +174,23 @@
 
   <!-- 1. 頂端極簡雜誌導覽列 -->
   <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-latte">
-    <nav aria-label="頁面快速導覽" class="max-w-[640px] mx-auto px-1.5 py-2.5 flex items-center justify-between gap-0.5 overflow-x-auto">
-      <a href="#hero" class="shrink-0 px-2 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
+    <nav aria-label="頁面快速導覽" class="max-w-[640px] mx-auto px-2 py-2.5 flex items-center justify-between gap-1 overflow-x-auto">
+      <a href="#hero" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
         首頁
       </a>
-      <a href="#packing" class="shrink-0 px-2 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
+      <a href="#packing" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
         行前準備
       </a>
-      <a href="#flights" class="shrink-0 px-2 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
+      <a href="#flights" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
         成員航班
       </a>
-      <a href="#night-bus" class="shrink-0 px-2 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
+      <a href="#night-bus" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
         夜間巴士
       </a>
-      <a href="#itinerary" class="shrink-0 px-2 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
+      <a href="#itinerary" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
         每日行程
       </a>
-      <a href="#checklist" class="shrink-0 px-2 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
-        代辦清單
-      </a>
-      <a href="#stay" class="shrink-0 px-2 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
+      <a href="#stay" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-medium text-espresso/85 hover:text-espresso hover:bg-oatmeal/80 transition-colors">
         確認住宿
       </a>
     </nav>
@@ -677,32 +674,7 @@
       <div id="itinerary-content" role="tabpanel" class="cafe-card p-5 sm:p-6"></div>
     </section>
 
-    <!-- 5. 當地代辦清單 -->
-    <section id="checklist" class="cafe-card p-5 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">當地代辦清單</h2>
-          <p class="text-xs text-mocha mt-0.5">包車預訂、訂房確認、預約刷具與換錢退稅任務提醒</p>
-        </div>
-        <button id="reset-checklist-btn" type="button" class="cafe-btn bg-cream px-3 py-1 text-xs text-mocha hover:text-espresso shrink-0">
-          重設
-        </button>
-      </div>
-
-      <div class="space-y-1.5">
-        <div class="flex justify-between text-xs text-mocha">
-          <span>任務進度</span>
-          <span id="checklist-progress-text" class="font-medium text-espresso">0 / 9 項完成</span>
-        </div>
-        <div class="w-full h-2 bg-oatmeal rounded-full overflow-hidden">
-          <div id="checklist-progress-bar" class="h-full bg-espresso rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <ul id="checklist-items" class="space-y-2"></ul>
-    </section>
-
-    <!-- 6. 確認住宿（首爾中區青丘站雙臥室民宿） -->
+    <!-- 5. 確認住宿（首爾中區青丘站雙臥室民宿） -->
     <section id="stay" class="cafe-card p-5 sm:p-6 space-y-5">
       <div class="flex items-baseline justify-between">
         <div>
@@ -1778,90 +1750,7 @@
     }
 
     // ============================================================
-    // 5. 當地代辦清單（任務事項）
-    // ============================================================
-    const STORAGE_KEY = 'dne_seoul_2027_5members_tasks_v4';
-    const defaultChecklist = [
-      { id: 'c0', text: '【袖】購買 2027/01/11 (一) 返台回程機票（建議選晚班機，白天可完整參與聖水與建大行程）' },
-      { id: 'c1', text: '【全員】預訂 01/10 19:30 仁川 INSPIRE 散場 ➔ 弘大肉夢總店 1～6 人座包車並確認場外集合點' },
-      { id: 'c2', text: '【豆、袖、忙】01/08–01/09 提前抵達向房東確認青丘站民宿門鎖密碼、暖氣與電梯出口' },
-      { id: 'c3', text: '【豆】協助私訊房東確認 01/14 退房暫放行李' },
-      { id: 'c4', text: '【令】預約 01/13 弘大 Revoir Custom Brush 訂製刷具時段 (IG)' },
-      { id: 'c5', text: '【全員】下載必備 App：Naver Map、Uber / Kakao T、CatchTable' },
-      { id: 'c6', text: '【全員】準備韓元現金（奉恩寺買十二生肖手鍊、東大門攤位、包車尾款）' },
-      { id: 'c7', text: '【全員】準備 T-money 交通卡並儲值滿 17,000 韓元以上（搭深夜巴士 N6002 與地鐵）' },
-      { id: 'c8', text: '【全員】開通海外信用卡回饋與國外提款密碼（明洞換錢、購物退稅用）' }
-    ];
-
-    function loadCheckedState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? JSON.parse(saved) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveCheckedState(state) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-
-    function renderChecklist() {
-      const checkedState = loadCheckedState();
-      const listEl = document.getElementById('checklist-items');
-      if (!listEl) return;
-      let completedCount = 0;
-
-      listEl.innerHTML = defaultChecklist.map(item => {
-        const isChecked = !!checkedState[item.id];
-        if (isChecked) completedCount++;
-
-        return `
-          <li>
-            <label class="flex items-start gap-3 p-3 rounded-xl border transition-colors cursor-pointer ${isChecked ? 'bg-oatmeal/70 border-latte' : 'bg-cream/60 border-latte/80 hover:bg-oatmeal/40'}">
-              <input
-                type="checkbox"
-                ${isChecked ? 'checked' : ''}
-                onchange="toggleChecklistItem('${item.id}')"
-                class="sr-only"
-              />
-              <span class="w-5 h-5 mt-0.5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${isChecked ? 'bg-espresso border-espresso' : 'bg-white border-mocha/60'}">
-                ${isChecked ? '<svg viewBox="0 0 20 20" class="w-3.5 h-3.5"><path d="M4 10.5 L8 14.5 L16 6" fill="none" stroke="#FAF7F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
-              </span>
-              <span class="text-xs sm:text-sm leading-snug ${isChecked ? 'line-through text-mocha' : 'text-espresso font-medium'}">
-                ${item.text}
-              </span>
-            </label>
-          </li>
-        `;
-      }).join('');
-
-      const total = defaultChecklist.length;
-      const pct = Math.round((completedCount / total) * 100);
-      document.getElementById('checklist-progress-text').textContent = `${completedCount} / ${total} 項完成`;
-      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
-    }
-
-    function toggleChecklistItem(id) {
-      const state = loadCheckedState();
-      state[id] = !state[id];
-      saveCheckedState(state);
-      renderChecklist();
-    }
-
-    const resetBtn = document.getElementById('reset-checklist-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        saveCheckedState({});
-        renderChecklist();
-        showToast('已重設代辦清單項目');
-      });
-    }
-
-    // ============================================================
-    // 6. 一鍵複製文字與 Toast 提示
+    // 5. 一鍵複製文字與 Toast 提示
     // ============================================================
     let toastTimer = null;
     function showToast(msg) {
@@ -1896,13 +1785,12 @@
     }
 
     // ============================================================
-    // 7. 頁面載入後初始化所有互動功能
+    // 6. 頁面載入後初始化所有互動功能
     // ============================================================
     document.addEventListener('DOMContentLoaded', () => {
       renderPackingList();
       renderNightBus('N6002');
       renderItinerary(0);
-      renderChecklist();
       updateCountdown();
       setInterval(updateCountdown, 1000);
     });
