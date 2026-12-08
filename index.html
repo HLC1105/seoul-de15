@@ -1183,7 +1183,7 @@
     }
 
     // ============================================================
-    // 3. 每日行程資料（含 Day 2 專車包車互動均分計算機）
+    // 3. 每日行程資料（含 Day 2 單趟 120,000 韓元專車均分計算機）
     // ============================================================
     const itineraryData = [
       {
@@ -1284,7 +1284,7 @@
             transports: [{ label: '🚐 1~6人座專車包車', style: 'bg-destiPurple/20 border-destiPurple/40' }],
             mustVisit: true,
             showCharterCalc: true,
-            desc: '• 包車方案明細：1～6 人座（最多可放 6 件大型行李）單趟 120,000 韓元 （5 人平分每人約 24,000 韓元／約台幣 558 元）。\n• 設定下車點：直接送達「肉夢 弘大總店（서울 마포구 서교동 355-13）」門口，免排接駁車、免扛應援物轉乘地鐵！'
+            desc: '• 包車方案明細：1～6 人座（最多可放 6 件大型行李）單趟 120,000 韓元（5 人平分每人 24,000 韓元／約台幣 558 元）。\n• 設定下車點：直接送達「肉夢 弘大總店（서울 마포구 서교동 355-13）」門口，免排接駁車、免扛應援物轉乘地鐵！'
           },
           {
             time: '20:30',
@@ -1524,7 +1524,7 @@
 
     let activeDayIndex = 0;
 
-        // 內嵌包車均分計算機的 HTML 模板（單趟 120,000 韓元，無額外加價）
+    // 內嵌包車均分計算機的 HTML 模板（單趟 120,000 韓元，無額外加價）
     function getCharterCalculatorHtml() {
       return `
         <div class="mt-3 bg-white border border-latte rounded-xl p-3.5 space-y-3 shadow-sm">
@@ -1616,6 +1616,82 @@
 
       const summary = `🚐 01/10 仁川 INSPIRE ➔ 弘大肉夢 包車分帳明細：單趟總計 ${totalKrw.toLocaleString()} 韓元，${charterPeopleCount} 人平分每人 ${perKrw.toLocaleString()} 韓元（約台幣 ${perTwd.toLocaleString()} 元）`;
       copyText(summary, '已複製包車分帳明細！');
+    }
+
+    function renderItinerary(index) {
+      activeDayIndex = index;
+      const tabsContainer = document.getElementById('day-tabs');
+      const contentContainer = document.getElementById('itinerary-content');
+      if (!tabsContainer || !contentContainer) return;
+
+      tabsContainer.innerHTML = itineraryData.map((item, idx) => {
+        const isActive = idx === activeDayIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="renderItinerary(${idx})"
+            class="day-tab ${isActive ? 'active' : ''} py-2 px-1.5 text-center cursor-pointer flex flex-col items-center justify-center"
+          >
+            <span class="font-editorial text-sm font-bold leading-tight">${item.dayLabel}</span>
+            <span class="text-[11px] opacity-80 mt-0.5">${item.dateLabel}</span>
+          </button>
+        `;
+      }).join('');
+
+      const day = itineraryData[activeDayIndex];
+      contentContainer.classList.remove('panel-fade');
+      void contentContainer.offsetWidth;
+      contentContainer.classList.add('panel-fade');
+
+      const eventsHtml = day.events.map((ev, idx) => {
+        const isLast = idx === day.events.length - 1;
+        const transportBadges = ev.transports.map(t =>
+          `<span class="px-2 py-0.5 rounded-full border text-[11px] text-espresso inline-flex items-center ${t.style}">${t.label}</span>`
+        ).join('');
+
+        const mustBadge = ev.mustVisit
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-espresso text-cream text-[11px] font-medium inline-flex items-center gap-1">★ 必去</span>`
+          : '';
+
+        const calcHtml = ev.showCharterCalc ? getCharterCalculatorHtml() : '';
+
+        return `
+          <div class="relative pl-6 ${isLast ? '' : 'pb-6'}">
+            ${isLast ? '' : '<div class="absolute left-[5px] top-3 bottom-0 w-[1px] bg-latte"></div>'}
+            <div class="absolute left-0 top-1.5 w-[11px] h-[11px] rounded-full border-2 ${ev.mustVisit ? 'border-destiPink bg-destiPink' : 'border-espresso bg-cream'}"></div>
+
+            <div class="${ev.mustVisit ? 'bg-oatmeal/65 border border-latte rounded-2xl p-3.5' : ''}">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                <span class="font-editorial text-sm font-bold text-espresso tracking-wide">${ev.time}</span>
+                ${mustBadge}
+                ${transportBadges}
+              </div>
+              <h3 class="text-sm sm:text-base font-bold leading-snug text-espresso">${ev.title}</h3>
+              <p class="text-xs sm:text-sm leading-relaxed text-mocha mt-1 whitespace-pre-line">${ev.desc}</p>
+              ${calcHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      contentContainer.innerHTML = `
+        <div class="border-b border-latte pb-4 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-espresso">${day.fullTitle}</h3>
+            <span class="px-3 py-0.5 rounded-full border text-xs font-medium ${day.badgeStyle}">${day.badge}</span>
+          </div>
+          <p class="text-xs sm:text-sm mt-2 text-mocha leading-relaxed">${day.summary}</p>
+        </div>
+        <div>
+          ${eventsHtml}
+        </div>
+      `;
+
+      if (day.events.some(e => e.showCharterCalc)) {
+        calcCharterSplit();
+      }
     }
 
     // ============================================================
