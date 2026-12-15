@@ -195,24 +195,27 @@
   <div>
     <!-- 1. 頂端分頁導覽列 -->
     <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-latte">
-      <nav aria-label="主分頁導覽" class="max-w-[640px] mx-auto px-2 py-2.5 flex items-center justify-between gap-1 overflow-x-auto">
-        <button type="button" data-page="hero" onclick="switchPage('hero')" class="main-nav-btn active flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+      <nav aria-label="主分頁導覽" class="max-w-[640px] mx-auto px-1.5 py-2.5 flex items-center justify-between gap-0.5 overflow-x-auto">
+        <button type="button" data-page="hero" onclick="switchPage('hero')" class="main-nav-btn active shrink-0 py-1.5 px-2 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
           首頁
         </button>
-        <button type="button" data-page="packing" onclick="switchPage('packing')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+        <button type="button" data-page="packing" onclick="switchPage('packing')" class="main-nav-btn shrink-0 py-1.5 px-2 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
           行前準備
         </button>
-        <button type="button" data-page="flights" onclick="switchPage('flights')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+        <button type="button" data-page="flights" onclick="switchPage('flights')" class="main-nav-btn shrink-0 py-1.5 px-2 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
           成員航班
         </button>
-        <button type="button" data-page="night-bus" onclick="switchPage('night-bus')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+        <button type="button" data-page="night-bus" onclick="switchPage('night-bus')" class="main-nav-btn shrink-0 py-1.5 px-2 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
           夜間巴士
         </button>
-        <button type="button" data-page="itinerary" onclick="switchPage('itinerary')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+        <button type="button" data-page="itinerary" onclick="switchPage('itinerary')" class="main-nav-btn shrink-0 py-1.5 px-2 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
           每日行程
         </button>
-        <button type="button" data-page="stay" onclick="switchPage('stay')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+        <button type="button" data-page="stay" onclick="switchPage('stay')" class="main-nav-btn shrink-0 py-1.5 px-2 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
           住宿地點
+        </button>
+        <button type="button" data-page="expenses" onclick="switchPage('expenses')" class="main-nav-btn shrink-0 py-1.5 px-2 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+          公帳代墊
         </button>
       </nav>
     </header>
@@ -394,8 +397,8 @@
             <button type="button" onclick="switchPage('itinerary')" class="cafe-btn bg-espresso text-white px-4 py-2 text-xs font-bold cursor-pointer">
               查看每日行程 ➔
             </button>
-            <button type="button" onclick="switchPage('flights')" class="cafe-btn bg-cream text-espresso px-4 py-2 text-xs font-bold cursor-pointer hover:bg-oatmeal">
-              成員航班時刻
+            <button type="button" onclick="switchPage('expenses')" class="cafe-btn bg-cream text-espresso px-4 py-2 text-xs font-bold cursor-pointer hover:bg-oatmeal">
+              💰 公帳代墊分帳
             </button>
             <button type="button" onclick="switchPage('stay')" class="cafe-btn bg-cream text-espresso px-4 py-2 text-xs font-bold cursor-pointer hover:bg-oatmeal">
               住宿＆地址複製
@@ -543,7 +546,6 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <!-- 去程 -->
             <div class="bg-cream/85 border border-latte rounded-xl p-3">
               <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/08 (五)</div>
               <div class="flex items-center justify-between text-center">
@@ -560,7 +562,6 @@
               <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">與「豆」同天同機先抵首爾，赴青丘站民宿接應。</p>
             </div>
 
-            <!-- 回程 -->
             <div class="bg-cream/85 border border-latte rounded-xl p-3">
               <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/11 (一)</div>
               <div class="flex items-center justify-between text-center">
@@ -914,6 +915,157 @@
         </div>
       </section>
 
+      <!-- ============================================================ -->
+      <!-- 分頁 7：公帳代墊（現金＋刷卡分帳結算）                       -->
+      <!-- ============================================================ -->
+      <section id="page-expenses" class="page-section space-y-4">
+        <div class="cafe-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">公帳代墊＆分帳結算</h2>
+              <p class="text-xs text-mocha mt-0.5">支援韓元現金、台幣與信用卡刷卡，自動抵銷算出最簡轉帳明細</p>
+            </div>
+            <button type="button" onclick="resetExpenses()" class="cafe-btn bg-cream px-3 py-1 text-xs font-medium text-mocha hover:text-espresso shrink-0 cursor-pointer">
+              清空帳目
+            </button>
+          </div>
+
+          <!-- 匯率與手續費設定區 -->
+          <div class="cafe-subcard p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-espresso">💱 匯率＆刷卡手續費設定（自動換算為台幣 TWD 結算）</div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <label for="exp-cash-rate" class="block text-[10px] sm:text-[11px] text-mocha mb-1">現金匯率 (1 TWD=?KRW)</label>
+                <input id="exp-cash-rate" type="number" step="0.1" value="43.0" oninput="saveRatesAndRender()"
+                       class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+              </div>
+              <div>
+                <label for="exp-card-rate" class="block text-[10px] sm:text-[11px] text-mocha mb-1">刷卡匯率 (1 TWD=?KRW)</label>
+                <input id="exp-card-rate" type="number" step="0.1" value="43.5" oninput="saveRatesAndRender()"
+                       class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+              </div>
+              <div>
+                <label for="exp-card-fee" class="block text-[10px] sm:text-[11px] text-mocha mb-1">海外刷卡手續費 (%)</label>
+                <input id="exp-card-fee" type="number" step="0.1" value="1.5" oninput="saveRatesAndRender()"
+                       class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 新增代墊款項表單 -->
+          <div class="bg-oatmeal/70 border border-latte rounded-2xl p-4 space-y-3">
+            <div class="text-xs font-bold text-espresso">➕ 新增一筆代墊支出</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div>
+                <label for="exp-title" class="block text-[11px] text-mocha mb-1">項目名稱（例：肉夢烤肉、包車、超市）</label>
+                <input id="exp-title" type="text" placeholder="請輸入消費項目"
+                       class="w-full bg-white border border-latte rounded-lg px-2.5 py-1.5 font-medium text-espresso focus:outline-none focus:border-espresso" />
+              </div>
+              <div>
+                <label for="exp-payer" class="block text-[11px] text-mocha mb-1">誰先代墊付款？</label>
+                <select id="exp-payer" class="w-full bg-white border border-latte rounded-lg px-2.5 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso">
+                  <option value="忙">忙</option>
+                  <option value="令">令</option>
+                  <option value="豆">豆</option>
+                  <option value="袖">袖</option>
+                  <option value="保">保</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <label for="exp-method" class="block text-[11px] text-mocha mb-1">付款方式</label>
+                <select id="exp-method" onchange="onExpMethodChange()" class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso">
+                  <option value="cash">💵 現金</option>
+                  <option value="card">💳 刷卡</option>
+                </select>
+              </div>
+              <div>
+                <label for="exp-currency" class="block text-[11px] text-mocha mb-1">幣別</label>
+                <select id="exp-currency" class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso">
+                  <option value="KRW">KRW (韓元)</option>
+                  <option value="TWD">TWD (台幣)</option>
+                </select>
+              </div>
+              <div>
+                <label for="exp-amount" class="block text-[11px] text-mocha mb-1">金額</label>
+                <input id="exp-amount" type="number" min="1" placeholder="例如 120000"
+                       class="w-full bg-white border border-latte rounded-lg px-2.5 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+              </div>
+            </div>
+
+            <!-- 分攤成員勾選 -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-mocha font-medium">由哪些人平分這筆錢？</span>
+                <div class="space-x-2 text-[11px]">
+                  <button type="button" onclick="toggleAllSplitMembers(true)" class="underline text-espresso font-bold cursor-pointer">全選5人</button>
+                  <button type="button" onclick="toggleAllSplitMembers(false)" class="underline text-mocha cursor-pointer">全不選</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5" id="exp-split-members">
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="忙" checked class="sr-only peer" />
+                  <div class="py-1.5 text-center rounded-xl border border-latte bg-white text-xs font-bold text-mocha peer-checked:bg-espresso peer-checked:text-white peer-checked:border-espresso transition-colors">忙</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="令" checked class="sr-only peer" />
+                  <div class="py-1.5 text-center rounded-xl border border-latte bg-white text-xs font-bold text-mocha peer-checked:bg-espresso peer-checked:text-white peer-checked:border-espresso transition-colors">令</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="豆" checked class="sr-only peer" />
+                  <div class="py-1.5 text-center rounded-xl border border-latte bg-white text-xs font-bold text-mocha peer-checked:bg-espresso peer-checked:text-white peer-checked:border-espresso transition-colors">豆</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="袖" checked class="sr-only peer" />
+                  <div class="py-1.5 text-center rounded-xl border border-latte bg-white text-xs font-bold text-mocha peer-checked:bg-espresso peer-checked:text-white peer-checked:border-espresso transition-colors">袖</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="保" checked class="sr-only peer" />
+                  <div class="py-1.5 text-center rounded-xl border border-latte bg-white text-xs font-bold text-mocha peer-checked:bg-espresso peer-checked:text-white peer-checked:border-espresso transition-colors">保</div>
+                </label>
+              </div>
+            </div>
+
+            <button type="button" onclick="addExpenseItem()"
+                    class="w-full cafe-btn bg-espresso text-white py-2.5 text-xs sm:text-sm font-bold hover:bg-espresso/90 cursor-pointer">
+              ＋ 加入公帳明細
+            </button>
+          </div>
+
+          <!-- 結算結果看板（自動抵銷互欠） -->
+          <div class="bg-white border border-latte rounded-2xl p-4 space-y-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-latte/70 pb-2.5">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-espresso">📊 最終結算＆轉帳建議（台幣 TWD）</div>
+                <div id="exp-total-summary" class="text-[11px] text-mocha mt-0.5">目前總支出：NT$ 0</div>
+              </div>
+              <button type="button" onclick="copySettlementReport()"
+                      class="cafe-btn bg-espresso text-white px-3 py-1.5 text-xs font-bold shrink-0 hover:bg-espresso/90 cursor-pointer">
+                複製結算給群組
+              </button>
+            </div>
+
+            <!-- 5人個人墊付 vs 應付淨額一覽 -->
+            <div id="exp-member-balances" class="grid grid-cols-5 gap-1.5 text-center text-xs"></div>
+
+            <!-- 最簡轉帳路徑 -->
+            <div id="exp-transfers-list" class="space-y-1.5 pt-1"></div>
+          </div>
+
+          <!-- 已記錄的代墊明細列表 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-bold text-espresso">🧾 已記錄消費明細</span>
+              <span id="exp-count-badge" class="text-[11px] text-mocha">共 0 筆</span>
+            </div>
+            <ul id="exp-records-list" class="space-y-2"></ul>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -934,12 +1086,11 @@
     // ============================================================
     // 0. 主分頁切換邏輯（支援網址 hash 記憶與自動捲動至頂端）
     // ============================================================
-    const validPages = ['hero', 'packing', 'flights', 'night-bus', 'itinerary', 'stay'];
+    const validPages = ['hero', 'packing', 'flights', 'night-bus', 'itinerary', 'stay', 'expenses'];
 
     function switchPage(pageId, updateHash = true) {
       if (!validPages.includes(pageId)) pageId = 'hero';
 
-      // 切換導覽列按鈕高亮狀態
       document.querySelectorAll('.main-nav-btn').forEach(btn => {
         if (btn.getAttribute('data-page') === pageId) {
           btn.classList.add('active');
@@ -948,23 +1099,20 @@
         }
       });
 
-      // 顯示對應分頁區塊，隱藏其他分頁
       document.querySelectorAll('.page-section').forEach(sec => {
         if (sec.id === `page-${pageId}`) {
           sec.classList.remove('active');
-          void sec.offsetWidth; // 重新觸發淡入動畫
+          void sec.offsetWidth;
           sec.classList.add('active');
         } else {
           sec.classList.remove('active');
         }
       });
 
-      // 同步更新網址錨點（方便複製分享特定分頁連結）
       if (updateHash && history.replaceState) {
         history.replaceState(null, '', pageId === 'hero' ? window.location.pathname : `#${pageId}`);
       }
 
-      // 切換分頁後平滑回到頂端
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1853,16 +2001,314 @@
     }
 
     // ============================================================
-    // 6. 頁面載入後初始化所有互動功能
+    // 6. 公帳代墊＆分帳結算模組（支援韓元/台幣、現金/刷卡）
+    // ============================================================
+    const EXP_STORAGE_KEY = 'dne_seoul_2027_expenses_v1';
+    const EXP_RATES_KEY = 'dne_seoul_2027_exp_rates_v1';
+    const ALL_MEMBERS = ['忙', '令', '豆', '袖', '保'];
+
+    function loadExpenses() {
+      try {
+        const raw = localStorage.getItem(EXP_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveExpenses(list) {
+      try {
+        localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function loadRates() {
+      try {
+        const raw = localStorage.getItem(EXP_RATES_KEY);
+        return raw ? JSON.parse(raw) : { cashRate: 43.0, cardRate: 43.5, cardFee: 1.5 };
+      } catch (e) {
+        return { cashRate: 43.0, cardRate: 43.5, cardFee: 1.5 };
+      }
+    }
+
+    function saveRatesAndRender() {
+      const cashRate = Math.max(1, Number(document.getElementById('exp-cash-rate')?.value) || 43.0);
+      const cardRate = Math.max(1, Number(document.getElementById('exp-card-rate')?.value) || 43.5);
+      const cardFee = Math.max(0, Number(document.getElementById('exp-card-fee')?.value) || 0);
+      try {
+        localStorage.setItem(EXP_RATES_KEY, JSON.stringify({ cashRate, cardRate, cardFee }));
+      } catch (e) {}
+      renderExpenses();
+    }
+
+    function initExpensesModule() {
+      const rates = loadRates();
+      const cashEl = document.getElementById('exp-cash-rate');
+      const cardEl = document.getElementById('exp-card-rate');
+      const feeEl = document.getElementById('exp-card-fee');
+      if (cashEl) cashEl.value = rates.cashRate;
+      if (cardEl) cardEl.value = rates.cardRate;
+      if (feeEl) feeEl.value = rates.cardFee;
+      renderExpenses();
+    }
+
+    function onExpMethodChange() {
+      const method = document.getElementById('exp-method')?.value;
+      const currEl = document.getElementById('exp-currency');
+      if (method === 'card' && currEl) {
+        currEl.value = 'KRW';
+      }
+    }
+
+    function toggleAllSplitMembers(checked) {
+      document.querySelectorAll('#exp-split-members input[type="checkbox"]').forEach(cb => {
+        cb.checked = checked;
+      });
+    }
+
+    function calcItemTwd(item, rates) {
+      if (item.currency === 'TWD') {
+        return Math.round(item.amount);
+      }
+      if (item.method === 'card') {
+        const baseTwd = item.amount / rates.cardRate;
+        return Math.round(baseTwd * (1 + rates.cardFee / 100));
+      }
+      return Math.round(item.amount / rates.cashRate);
+    }
+
+    function addExpenseItem() {
+      const titleEl = document.getElementById('exp-title');
+      const payerEl = document.getElementById('exp-payer');
+      const methodEl = document.getElementById('exp-method');
+      const currencyEl = document.getElementById('exp-currency');
+      const amountEl = document.getElementById('exp-amount');
+
+      const title = (titleEl?.value || '').trim();
+      const payer = payerEl?.value || '忙';
+      const method = methodEl?.value || 'cash';
+      const currency = currencyEl?.value || 'KRW';
+      const amount = Number(amountEl?.value) || 0;
+
+      const splitMembers = Array.from(document.querySelectorAll('#exp-split-members input[type="checkbox"]:checked'))
+        .map(cb => cb.value);
+
+      if (!title) {
+        showToast('請輸入消費項目名稱！');
+        titleEl?.focus();
+        return;
+      }
+      if (amount <= 0) {
+        showToast('請輸入正確的金額！');
+        amountEl?.focus();
+        return;
+      }
+      if (splitMembers.length === 0) {
+        showToast('請至少勾選 1 位分攤成員！');
+        return;
+      }
+
+      const list = loadExpenses();
+      list.unshift({
+        id: 'exp_' + Date.now(),
+        title,
+        payer,
+        method,
+        currency,
+        amount,
+        splitMembers
+      });
+      saveExpenses(list);
+
+      if (titleEl) titleEl.value = '';
+      if (amountEl) amountEl.value = '';
+      renderExpenses();
+      showToast(`已新增「${title}」到公帳明細！`);
+    }
+
+    function deleteExpenseItem(id) {
+      const list = loadExpenses().filter(item => item.id !== id);
+      saveExpenses(list);
+      renderExpenses();
+      showToast('已刪除該筆帳目');
+    }
+
+    function resetExpenses() {
+      saveExpenses([]);
+      renderExpenses();
+      showToast('已清空所有公帳代墊紀錄');
+    }
+
+    function computeSettlement(list, rates) {
+      const paidMap = {};
+      const owedMap = {};
+      ALL_MEMBERS.forEach(m => { paidMap[m] = 0; owedMap[m] = 0; });
+
+      let totalTwd = 0;
+      list.forEach(item => {
+        const twd = calcItemTwd(item, rates);
+        totalTwd += twd;
+        paidMap[item.payer] = (paidMap[item.payer] || 0) + twd;
+
+        const share = twd / item.splitMembers.length;
+        item.splitMembers.forEach(m => {
+          owedMap[m] = (owedMap[m] || 0) + share;
+        });
+      });
+
+      const netMap = {};
+      const debtors = [];
+      const creditors = [];
+      ALL_MEMBERS.forEach(m => {
+        const net = Math.round(paidMap[m] - owedMap[m]);
+        netMap[m] = net;
+        if (net < -1) debtors.push({ name: m, amount: -net });
+        else if (net > 1) creditors.push({ name: m, amount: net });
+      });
+
+      debtors.sort((a, b) => b.amount - a.amount);
+      creditors.sort((a, b) => b.amount - a.amount);
+
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amount, creditors[j].amount);
+        if (pay > 0) {
+          transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: Math.round(pay) });
+        }
+        debtors[i].amount -= pay;
+        creditors[j].amount -= pay;
+        if (debtors[i].amount <= 1) i++;
+        if (creditors[j].amount <= 1) j++;
+      }
+
+      return { totalTwd, paidMap, owedMap, netMap, transfers };
+    }
+
+    function renderExpenses() {
+      const list = loadExpenses();
+      const rates = loadRates();
+      const { totalTwd, netMap, transfers } = computeSettlement(list, rates);
+
+      const totalEl = document.getElementById('exp-total-summary');
+      const countEl = document.getElementById('exp-count-badge');
+      const balancesEl = document.getElementById('exp-member-balances');
+      const transfersEl = document.getElementById('exp-transfers-list');
+      const recordsEl = document.getElementById('exp-records-list');
+      if (!totalEl || !balancesEl || !transfersEl || !recordsEl) return;
+
+      totalEl.textContent = `目前總支出折合：NT$ ${totalTwd.toLocaleString()}`;
+      if (countEl) countEl.textContent = `共 ${list.length} 筆`;
+
+      balancesEl.innerHTML = ALL_MEMBERS.map(m => {
+        const net = netMap[m] || 0;
+        const statusText = net > 0 ? `應收 +$${net.toLocaleString()}` : (net < 0 ? `應付 -$${Math.abs(net).toLocaleString()}` : '已結清');
+        const boxClass = net > 0
+          ? 'bg-evaGreen/15 border-evaGreen/45 text-espresso'
+          : (net < 0 ? 'bg-destiCoral/15 border-destiCoral/45 text-espresso' : 'bg-cream border-latte text-mocha');
+        return `
+          <div class="rounded-xl border py-2 px-1 ${boxClass}">
+            <div class="font-bold text-xs">${m}</div>
+            <div class="text-[10px] font-bold mt-0.5 leading-tight">${statusText}</div>
+          </div>
+        `;
+      }).join('');
+
+      if (list.length === 0) {
+        transfersEl.innerHTML = `<div class="text-xs text-mocha text-center py-2 bg-cream rounded-xl border border-latte/70">尚未新增任何代墊項目，上方輸入後即自動計算分帳！</div>`;
+      } else if (transfers.length === 0) {
+        transfersEl.innerHTML = `<div class="text-xs font-bold text-espresso text-center py-2 bg-evaGreen/15 rounded-xl border border-evaGreen/40">🎉 所有成員收支已完全平衡，無須轉帳！</div>`;
+      } else {
+        transfersEl.innerHTML = transfers.map(t => `
+          <div class="flex items-center justify-between bg-cream border border-latte rounded-xl px-3 py-2 text-xs">
+            <div class="font-bold text-espresso">
+              <span class="px-2 py-0.5 rounded-full bg-destiCoral/20 border border-destiCoral/40">${t.from}</span>
+              <span class="mx-1.5 text-mocha">轉帳給 ➔</span>
+              <span class="px-2 py-0.5 rounded-full bg-evaGreen/20 border border-evaGreen/40">${t.to}</span>
+            </div>
+            <div class="font-editorial text-base font-bold text-espresso">NT$ ${t.amount.toLocaleString()}</div>
+          </div>
+        `).join('');
+      }
+
+      if (list.length === 0) {
+        recordsEl.innerHTML = '';
+      } else {
+        recordsEl.innerHTML = list.map(item => {
+          const twd = calcItemTwd(item, rates);
+          const methodBadge = item.method === 'card'
+            ? `<span class="px-2 py-0.5 rounded-full bg-destiBlue/20 border border-destiBlue/40 text-[10px] font-bold text-espresso">💳 刷卡</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-posterGold/25 border border-posterGold/55 text-[10px] font-bold text-espresso">💵 現金</span>`;
+          const origAmountText = item.currency === 'KRW'
+            ? `${item.amount.toLocaleString()} 韓元（約 NT$ ${twd.toLocaleString()}）`
+            : `NT$ ${item.amount.toLocaleString()}`;
+
+          return `
+            <li class="bg-cream/80 border border-latte rounded-xl p-3 flex items-start justify-between gap-2">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-espresso text-white text-[10px] font-bold">${item.payer} 先墊</span>
+                  ${methodBadge}
+                  <span class="font-bold text-xs sm:text-sm text-espresso truncate">${item.title}</span>
+                </div>
+                <div class="text-xs font-bold text-espresso">${origAmountText}</div>
+                <div class="text-[11px] text-mocha">分攤人（${item.splitMembers.length}人）：${item.splitMembers.join('、')}</div>
+              </div>
+              <button type="button" onclick="deleteExpenseItem('${item.id}')"
+                      class="cafe-btn bg-white px-2.5 py-1 text-[11px] font-bold text-destiCoral hover:bg-destiCoral/10 shrink-0 cursor-pointer">
+                刪除
+              </button>
+            </li>
+          `;
+        }).join('');
+      }
+    }
+
+    function copySettlementReport() {
+      const list = loadExpenses();
+      if (list.length === 0) {
+        showToast('目前沒有可複製的公帳紀錄喔！');
+        return;
+      }
+      const rates = loadRates();
+      const { totalTwd, transfers } = computeSettlement(list, rates);
+
+      const lines = [
+        `🧾 2027 首爾 D&ESTIVAL 之旅｜公帳代墊結算明細`,
+        `（現金匯率 ${rates.cashRate}｜刷卡匯率 ${rates.cardRate}＋手續費 ${rates.cardFee}%）`,
+        `總支出折合：NT$ ${totalTwd.toLocaleString()}`,
+        `-------------------------`,
+        ...list.map(item => {
+          const twd = calcItemTwd(item, rates);
+          const mLabel = item.method === 'card' ? '刷卡' : '現金';
+          return `• ${item.title}：${item.payer} 先墊 ${item.amount.toLocaleString()} ${item.currency}（${mLabel}，約 NT$ ${twd.toLocaleString()}）｜${item.splitMembers.join('、')} 平分`;
+        }),
+        `-------------------------`,
+        `💰 最終轉帳建議：`
+      ];
+
+      if (transfers.length === 0) {
+        lines.push(`全員已平衡，無須轉帳！`);
+      } else {
+        transfers.forEach(t => {
+          lines.push(`👉 ${t.from} 轉帳給 ${t.to}：NT$ ${t.amount.toLocaleString()}`);
+        });
+      }
+
+      copyText(lines.join('\n'), '已複製完整公帳明細與轉帳建議！');
+    }
+
+    // ============================================================
+    // 7. 頁面載入後初始化所有互動功能
     // ============================================================
     document.addEventListener('DOMContentLoaded', () => {
       renderPackingList();
       renderNightBus('N6002');
       renderItinerary(0);
+      initExpensesModule();
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // 依網址 hash 決定初始開啟的分頁
       const initialHash = window.location.hash.replace('#', '');
       if (validPages.includes(initialHash)) {
         switchPage(initialHash, false);
