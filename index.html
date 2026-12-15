@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+  <script>
     tailwind.config = {
       theme: {
         extend: {
@@ -122,6 +122,34 @@
       transform: translateY(0px);
     }
 
+    /* 主分頁導覽按鈕樣式 */
+    .main-nav-btn {
+      color: rgba(27, 22, 99, 0.78);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .main-nav-btn:hover {
+      color: #1B1663;
+      background-color: rgba(235, 227, 255, 0.75);
+    }
+
+    .main-nav-btn.active {
+      background: linear-gradient(135deg, #251E7A 0%, #4E34A6 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 30, 122, 0.28);
+    }
+
+    /* 分頁內容切換動畫 */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 日期與路線子頁籤切換 */
     .day-tab {
       border: 1px solid #CFC3F0;
       border-radius: 14px;
@@ -155,733 +183,739 @@
       animation: softFloat 4s ease-in-out infinite;
     }
 
-    section[id] {
-      scroll-margin-top: 74px;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .anim-soft-float, .panel-fade { animation: none !important; }
-      .cafe-btn, .day-tab, .polaroid-frame { transition: none !important; transform: none !important; }
+      .anim-soft-float, .panel-fade, .page-section.active { animation: none !important; }
+      .cafe-btn, .day-tab, .polaroid-frame, .main-nav-btn { transition: none !important; transform: none !important; }
     }
   </style>
-
 </head>
-<body class="min-h-screen pb-16 selection:bg-destiPink/30 selection:text-espresso">
+<body class="min-h-screen pb-14 flex flex-col justify-between selection:bg-destiPink/30 selection:text-espresso">
 
-  <!-- 1. 頂端極簡雜誌導覽列 -->
-  <header class="sticky top-0 z-50 bg-cream/85 backdrop-blur-md border-b border-latte">
-    <nav aria-label="頁面快速導覽" class="max-w-[640px] mx-auto px-2 py-2.5 flex items-center justify-between gap-1 overflow-x-auto">
-      <a href="#hero" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold text-espresso/85 hover:text-espresso hover:bg-oatmeal transition-colors">
-        首頁
-      </a>
-      <a href="#packing" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold text-espresso/85 hover:text-espresso hover:bg-oatmeal transition-colors">
-        行前準備
-      </a>
-      <a href="#flights" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold text-espresso/85 hover:text-espresso hover:bg-oatmeal transition-colors">
-        成員航班
-      </a>
-      <a href="#night-bus" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold text-espresso/85 hover:text-espresso hover:bg-oatmeal transition-colors">
-        夜間巴士
-      </a>
-      <a href="#itinerary" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold text-espresso/85 hover:text-espresso hover:bg-oatmeal transition-colors">
-        每日行程
-      </a>
-      <a href="#stay" class="flex-1 py-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold text-espresso/85 hover:text-espresso hover:bg-oatmeal transition-colors">
-        住宿地點
-      </a>
-    </nav>
-  </header>
-
-  <!-- 主要內容容器 -->
-  <main class="max-w-[640px] mx-auto px-4 pt-6 space-y-9">
-
-    <!-- 2. 首頁雜誌封面 ＋ 拍立得海報紀念卡 ＋ 多組倒數計時器 -->
-    <section id="hero" class="cafe-card p-6 sm:p-8 relative">
-      <div class="flex items-center justify-between text-[11px] sm:text-xs tracking-[0.16em] uppercase text-mocha border-b border-latte pb-3 mb-5">
-        <span class="font-editorial font-bold text-sm tracking-widest text-espresso">SEOUL TRAVEL ARCHIVE</span>
-        <span class="font-bold">2027.01.08 – 01.15</span>
-      </div>
-
-      <div class="text-center space-y-2">
-        <p class="text-xs tracking-[0.2em] uppercase text-mocha font-bold">
-          2027 SUPER JUNIOR - D&amp;E LIVE TOUR
-        </p>
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-espresso leading-snug">
-          D&amp;ESTIVAL : THE 15/15<br />
-          <span class="text-lg sm:text-xl font-medium text-mocha">首爾追星購物之旅</span>
-        </h1>
-      </div>
-
-      <!-- 5 位主要成員徽章列 -->
-      <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-        <span class="text-xs text-mocha font-medium">出發成員 (5人)：</span>
-        <span class="px-3 py-0.5 rounded-full bg-posterGold/30 border border-posterGold/60 text-xs font-bold text-espresso">忙</span>
-        <span class="px-3 py-0.5 rounded-full bg-destiBlue/20 border border-destiBlue/45 text-xs font-bold text-espresso">令</span>
-        <span class="px-3 py-0.5 rounded-full bg-destiPink/20 border border-destiPink/45 text-xs font-bold text-espresso">豆</span>
-        <span class="px-3 py-0.5 rounded-full bg-destiPurple/20 border border-destiPurple/45 text-xs font-bold text-espresso">袖</span>
-        <span class="px-3 py-0.5 rounded-full bg-destiCoral/25 border border-destiCoral/50 text-xs font-bold text-espresso">保</span>
-      </div>
-
-      <!-- 韓系拍立得相框：致敬官方海報 D&ESTIVAL : THE 15/15（支援 poster.jpg 或高還原度紫藍煙火海報卡） -->
-      <div class="my-7 flex justify-center">
-        <div class="polaroid-frame relative w-full max-w-[360px] -rotate-1">
-          <div class="washi-tape" aria-hidden="true"></div>
-
-          <div class="rounded-[4px] overflow-hidden border border-latte relative">
-            <!-- 若在 GitHub 上傳 poster.jpg 會自動顯示官方原圖，否則顯示下方同款丁香紫×寶藍煙火設計 -->
-            <img
-              src="poster.jpg"
-              alt="2027 SUPER JUNIOR-D&E LIVE TOUR D&ESTIVAL : THE 15/15 官方海報"
-              class="w-full h-auto block"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-            />
-
-            <div style="display:block;" class="p-5 text-center relative overflow-hidden"
-                 style="background: linear-gradient(180deg, #C7A8F5 0%, #D9B8FA 48%, #CBE6FF 100%);">
-              <!-- 背景夢幻丁香紫＋冰晶藍漸層層 -->
-              <div class="absolute inset-0 pointer-events-none"
-                   style="background: linear-gradient(180deg, #BE9DF2 0%, #D8B4F8 52%, #C9E8FF 100%);"></div>
-              <!-- 煙火光芒特效 -->
-              <div class="w-36 h-36 rounded-full bg-white/55 blur-2xl absolute -top-4 left-6 pointer-events-none"></div>
-              <div class="w-40 h-40 rounded-full bg-destiBlue/35 blur-2xl absolute -bottom-6 -right-4 pointer-events-none"></div>
-
-              <div class="relative z-10 flex items-center justify-between text-[9px] font-black tracking-[0.16em] text-[#1B1663] uppercase mb-2 px-1">
-                <span>2027</span>
-                <span>SUPER JUNIOR - D&amp;E</span>
-                <span>LIVE TOUR</span>
-              </div>
-
-              <!-- 致敬海報粗獷刷舊感深寶藍主視覺字樣 -->
-              <svg viewBox="0 0 300 120" class="w-full mx-auto relative z-10 anim-soft-float" role="img" aria-label="D&ESTIVAL : THE 15/15 紀念主視覺">
-                <defs>
-                  <linearGradient id="royalInk" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#1E1770" />
-                    <stop offset="55%" stop-color="#2D1F8F" />
-                    <stop offset="100%" stop-color="#181259" />
-                  </linearGradient>
-                </defs>
-
-                <!-- 煙火放射光線裝飾 -->
-                <g stroke="#FFFFFF" stroke-linecap="round" opacity="0.85">
-                  <line x1="34" y1="78" x2="18" y2="66" stroke-width="1.8" />
-                  <line x1="34" y1="78" x2="14" y2="82" stroke-width="1.5" />
-                  <line x1="34" y1="78" x2="24" y2="96" stroke-width="1.8" />
-                  <line x1="34" y1="78" x2="48" y2="94" stroke-width="1.4" />
-                  <circle cx="34" cy="78" r="3" fill="#FFFFFF" />
-
-                  <line x1="268" y1="86" x2="284" y2="72" stroke-width="1.8" />
-                  <line x1="268" y1="86" x2="288" y2="90" stroke-width="1.5" />
-                  <line x1="268" y1="86" x2="276" y2="104" stroke-width="1.8" />
-                  <line x1="268" y1="86" x2="252" y2="100" stroke-width="1.4" />
-                  <circle cx="268" cy="86" r="3" fill="#FFFFFF" />
-                </g>
-
-                <!-- 主標題 D&ESTIVAL : THE 15/15 -->
-                <text x="150" y="54" font-family="'Noto Sans TC', Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5" fill="url(#royalInk)" text-anchor="middle">
-                  D&amp;ESTIVAL : THE 15/15
-                </text>
-
-                <!-- 海報副標：DONGHAE & EUNHYUK / SINCE 2011 -->
-                <text x="16" y="72" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.8" fill="#1B1663" text-anchor="start">
-                  DONGHAE &amp; EUNHYUK
-                </text>
-                <text x="284" y="72" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.8" fill="#1B1663" text-anchor="end">
-                  SINCE 2011
-                </text>
-
-                <!-- 中央日期與場館徽章 -->
-                <rect x="48" y="84" width="204" height="24" rx="12" fill="rgba(255,255,255,0.55)" />
-                <text x="150" y="99" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="9.5" letter-spacing="1" fill="#1B1663" text-anchor="middle">
-                  2027.01.09 SAT – 01.10 SUN
-                </text>
-              </svg>
-
-              <div class="mt-1 pt-1.5 border-t border-[#1B1663]/15 text-[10px] font-bold tracking-[0.14em] text-[#1B1663] relative z-10">
-                NAVER ARENA at INSPIRE · ODE ENTERTAINMENT
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-3 flex items-center justify-between px-1 text-xs text-mocha">
-            <span class="font-editorial italic font-bold text-sm text-espresso">忙 · 令 · 豆 · 袖 · 保</span>
-            <span class="tracking-wider text-[11px] font-medium">Seoul &amp; Incheon</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 多組出發與全員集合倒數計時器 -->
-      <div class="bg-oatmeal/80 border border-latte rounded-2xl p-4 space-y-3">
-        <div class="text-center text-xs tracking-wider text-espresso font-bold">
-          ⏳ 2027 首爾追星出發＆集合倒數（即時同步）
-        </div>
-
-        <!-- 主視覺倒數：主要集合日 2027/01/10 02:00 KST -->
-        <div class="bg-white border border-latte rounded-xl p-3 text-center shadow-sm">
-          <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2">
-            <span class="px-2 py-0.5 rounded-full bg-destiPink/20 border border-destiPink/45 text-[11px] font-bold text-espresso">主要集合日</span>
-            <span class="text-xs sm:text-sm font-bold text-espresso">距離全員 5 人首爾集合（01/10 02:00）還有</span>
-          </div>
-          <div id="cd-main-grid" class="grid grid-cols-4 gap-2 max-w-[320px] mx-auto">
-            <div class="bg-cream border border-latte rounded-lg py-1.5 px-1">
-              <div id="cd-main-days" class="font-editorial text-xl sm:text-2xl font-bold text-espresso">--</div>
-              <div class="text-[10px] text-mocha font-bold">DAYS</div>
-            </div>
-            <div class="bg-cream border border-latte rounded-lg py-1.5 px-1">
-              <div id="cd-main-hours" class="font-editorial text-xl sm:text-2xl font-bold text-espresso">--</div>
-              <div class="text-[10px] text-mocha font-bold">HRS</div>
-            </div>
-            <div class="bg-cream border border-latte rounded-lg py-1.5 px-1">
-              <div id="cd-main-mins" class="font-editorial text-xl sm:text-2xl font-bold text-espresso">--</div>
-              <div class="text-[10px] text-mocha font-bold">MIN</div>
-            </div>
-            <div class="bg-cream border border-latte rounded-lg py-1.5 px-1">
-              <div id="cd-main-secs" class="font-editorial text-xl sm:text-2xl font-bold text-espresso">--</div>
-              <div class="text-[10px] text-mocha font-bold">SEC</div>
-            </div>
-          </div>
-          <p id="cd-main-status" class="hidden text-xs font-bold mt-1.5 text-espresso"></p>
-        </div>
-
-        <!-- 三組分批起飛倒數：豆、袖 / 忙 / 保、令 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <!-- 1. 豆、袖 01/08 07:05 起飛 -->
-          <div class="bg-white border border-latte rounded-xl p-2.5 text-center">
-            <div class="text-xs font-bold text-espresso">🛫 豆、袖起飛</div>
-            <div class="text-[10px] text-mocha mt-0.5 mb-1.5">01/08 (五) 07:05 長榮</div>
-            <div id="cd-dousiu-text" class="font-editorial text-sm sm:text-base font-bold text-espresso bg-cream border border-latte rounded-lg py-1 px-1.5">
-              --天 --時 --分 --秒
-            </div>
-          </div>
-
-          <!-- 2. 忙 01/09 07:05 起飛 -->
-          <div class="bg-white border border-latte rounded-xl p-2.5 text-center">
-            <div class="text-xs font-bold text-espresso">🛫 忙起飛</div>
-            <div class="text-[10px] text-mocha mt-0.5 mb-1.5">01/09 (六) 07:05 長榮</div>
-            <div id="cd-mang-text" class="font-editorial text-sm sm:text-base font-bold text-espresso bg-cream border border-latte rounded-lg py-1 px-1.5">
-              --天 --時 --分 --秒
-            </div>
-          </div>
-
-          <!-- 3. 保、令 01/09 20:00 起飛 -->
-          <div class="bg-white border border-latte rounded-xl p-2.5 text-center">
-            <div class="text-xs font-bold text-espresso">🛫 保、令起飛</div>
-            <div class="text-[10px] text-mocha mt-0.5 mb-1.5">01/09 (六) 20:00 虎航</div>
-            <div id="cd-baoling-text" class="font-editorial text-sm sm:text-base font-bold text-espresso bg-cream border border-latte rounded-lg py-1 px-1.5">
-              --天 --時 --分 --秒
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2.5 行前準備清單（配合首爾一月嚴寒氣候 ＋ 演唱會追星裝備） -->
-    <section id="packing" class="cafe-card p-5 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <div class="flex items-center gap-2">
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">行前準備（首爾1月天氣＆追星裝備）</h2>
-          </div>
-          <p class="text-xs text-mocha mt-0.5">首爾 1 月平均約 -6°C ～ 2°C（室外乾冷、室內暖氣強），可打勾記錄打包進度</p>
-        </div>
-        <button id="reset-packing-btn" type="button" class="cafe-btn bg-cream px-3 py-1 text-xs font-medium text-mocha hover:text-espresso shrink-0">
-          重設
+  <div>
+    <!-- 1. 頂端分頁導覽列 -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-latte">
+      <nav aria-label="主分頁導覽" class="max-w-[640px] mx-auto px-2 py-2.5 flex items-center justify-between gap-1 overflow-x-auto">
+        <button type="button" data-page="hero" onclick="switchPage('hero')" class="main-nav-btn active flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+          首頁
         </button>
-      </div>
+        <button type="button" data-page="packing" onclick="switchPage('packing')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+          行前準備
+        </button>
+        <button type="button" data-page="flights" onclick="switchPage('flights')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+          成員航班
+        </button>
+        <button type="button" data-page="night-bus" onclick="switchPage('night-bus')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+          夜間巴士
+        </button>
+        <button type="button" data-page="itinerary" onclick="switchPage('itinerary')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+          每日行程
+        </button>
+        <button type="button" data-page="stay" onclick="switchPage('stay')" class="main-nav-btn flex-1 py-1.5 px-1.5 rounded-full text-center text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+          住宿地點
+        </button>
+      </nav>
+    </header>
 
-      <!-- 進度條 -->
-      <div class="space-y-1.5">
-        <div class="flex justify-between text-xs text-mocha">
-          <span>打包進度</span>
-          <span id="packing-progress-text" class="font-bold text-espresso">0 / 12 項完成</span>
-        </div>
-        <div class="w-full h-2 bg-oatmeal rounded-full overflow-hidden">
-          <div id="packing-progress-bar" class="h-full bg-gradient-to-r from-destiBlue to-destiPurple rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
+    <!-- 主要分頁內容容器 -->
+    <main class="max-w-[640px] mx-auto px-4 pt-6">
 
-      <!-- 兩大分類：首爾一月保暖穿搭＆保濕 ＋ D&E 追星必備工具 -->
-      <div id="packing-items" class="space-y-4"></div>
-    </section>
-
-    <!-- 3. 成員航班 -->
-    <section id="flights" class="space-y-4">
-      <div class="flex items-baseline justify-between px-1">
-        <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">成員航班</h2>
-        <span class="font-editorial italic text-sm text-mocha">5 Members · Flight Passes</span>
-      </div>
-
-      <!-- 卡片 1：忙（1/9 去、1/13 回，來回皆長榮） -->
-      <article class="cafe-card p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-posterGold/35 border border-posterGold/70 flex items-center justify-center text-xs font-bold text-espresso">忙</span>
-            <h3 class="font-bold text-base text-espresso">忙（1人｜1/9 早班去・1/13 晚班回）</h3>
+      <!-- ============================================================ -->
+      <!-- 分頁 1：首頁（雜誌封面 ＋ 拍立得海報紀念卡 ＋ 多組倒數計時器） -->
+      <!-- ============================================================ -->
+      <section id="page-hero" class="page-section active">
+        <div class="cafe-card p-6 sm:p-8 relative">
+          <div class="flex items-center justify-between text-[11px] sm:text-xs tracking-[0.16em] uppercase text-mocha border-b border-latte pb-3 mb-5">
+            <span class="font-editorial font-bold text-sm tracking-widest text-espresso">SEOUL TRAVEL ARCHIVE</span>
+            <span class="font-bold">2027.01.08 – 01.15</span>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-evaGreen/15 border border-evaGreen/40 text-xs font-bold text-espresso">長榮航空 EVA Air（來回）</span>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- 去程 -->
-          <div class="bg-cream/85 border border-latte rounded-xl p-3">
-            <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/09 (六)</div>
-            <div class="flex items-center justify-between text-center">
-              <div>
-                <div class="text-[10px] text-mocha">桃園 T2</div>
-                <div class="font-editorial text-xl font-bold text-espresso">07:05</div>
+          <div class="text-center space-y-2">
+            <p class="text-xs tracking-[0.2em] uppercase text-mocha font-bold">
+              2027 SUPER JUNIOR - D&amp;E LIVE TOUR
+            </p>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-espresso leading-snug">
+              D&amp;ESTIVAL : THE 15/15<br />
+              <span class="text-lg sm:text-xl font-medium text-mocha">首爾追星購物之旅</span>
+            </h1>
+          </div>
+
+          <!-- 5 位主要成員徽章列 -->
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <span class="text-xs text-mocha font-medium">出發成員 (5人)：</span>
+            <span class="px-3 py-0.5 rounded-full bg-posterGold/30 border border-posterGold/60 text-xs font-bold text-espresso">忙</span>
+            <span class="px-3 py-0.5 rounded-full bg-destiBlue/20 border border-destiBlue/45 text-xs font-bold text-espresso">令</span>
+            <span class="px-3 py-0.5 rounded-full bg-destiPink/20 border border-destiPink/45 text-xs font-bold text-espresso">豆</span>
+            <span class="px-3 py-0.5 rounded-full bg-destiPurple/20 border border-destiPurple/45 text-xs font-bold text-espresso">袖</span>
+            <span class="px-3 py-0.5 rounded-full bg-destiCoral/25 border border-destiCoral/50 text-xs font-bold text-espresso">保</span>
+          </div>
+
+          <!-- 韓系拍立得相框：致敬官方海報 D&ESTIVAL : THE 15/15 -->
+          <div class="my-7 flex justify-center">
+            <div class="polaroid-frame relative w-full max-w-[360px] -rotate-1">
+              <div class="washi-tape" aria-hidden="true"></div>
+
+              <div class="rounded-[4px] overflow-hidden border border-latte relative">
+                <img
+                  src="poster.jpg"
+                  alt="2027 SUPER JUNIOR-D&E LIVE TOUR D&ESTIVAL : THE 15/15 官方海報"
+                  class="w-full h-auto block"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+
+                <div style="display:block;" class="p-5 text-center relative overflow-hidden">
+                  <div class="absolute inset-0 pointer-events-none"
+                       style="background: linear-gradient(180deg, #BE9DF2 0%, #D8B4F8 52%, #C9E8FF 100%);"></div>
+                  <div class="w-36 h-36 rounded-full bg-white/55 blur-2xl absolute -top-4 left-6 pointer-events-none"></div>
+                  <div class="w-40 h-40 rounded-full bg-destiBlue/35 blur-2xl absolute -bottom-6 -right-4 pointer-events-none"></div>
+
+                  <div class="relative z-10 flex items-center justify-between text-[9px] font-black tracking-[0.16em] text-[#1B1663] uppercase mb-2 px-1">
+                    <span>2027</span>
+                    <span>SUPER JUNIOR - D&amp;E</span>
+                    <span>LIVE TOUR</span>
+                  </div>
+
+                  <svg viewBox="0 0 300 120" class="w-full mx-auto relative z-10 anim-soft-float" role="img" aria-label="D&ESTIVAL : THE 15/15 紀念主視覺">
+                    <defs>
+                      <linearGradient id="royalInk" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E1770" />
+                        <stop offset="55%" stop-color="#2D1F8F" />
+                        <stop offset="100%" stop-color="#181259" />
+                      </linearGradient>
+                    </defs>
+
+                    <g stroke="#FFFFFF" stroke-linecap="round" opacity="0.85">
+                      <line x1="34" y1="78" x2="18" y2="66" stroke-width="1.8" />
+                      <line x1="34" y1="78" x2="14" y2="82" stroke-width="1.5" />
+                      <line x1="34" y1="78" x2="24" y2="96" stroke-width="1.8" />
+                      <line x1="34" y1="78" x2="48" y2="94" stroke-width="1.4" />
+                      <circle cx="34" cy="78" r="3" fill="#FFFFFF" />
+
+                      <line x1="268" y1="86" x2="284" y2="72" stroke-width="1.8" />
+                      <line x1="268" y1="86" x2="288" y2="90" stroke-width="1.5" />
+                      <line x1="268" y1="86" x2="276" y2="104" stroke-width="1.8" />
+                      <line x1="268" y1="86" x2="252" y2="100" stroke-width="1.4" />
+                      <circle cx="268" cy="86" r="3" fill="#FFFFFF" />
+                    </g>
+
+                    <text x="150" y="54" font-family="'Noto Sans TC', Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5" fill="url(#royalInk)" text-anchor="middle">
+                      D&amp;ESTIVAL : THE 15/15
+                    </text>
+
+                    <text x="16" y="72" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.8" fill="#1B1663" text-anchor="start">
+                      DONGHAE &amp; EUNHYUK
+                    </text>
+                    <text x="284" y="72" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.8" fill="#1B1663" text-anchor="end">
+                      SINCE 2011
+                    </text>
+
+                    <rect x="48" y="84" width="204" height="24" rx="12" fill="rgba(255,255,255,0.55)" />
+                    <text x="150" y="99" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="9.5" letter-spacing="1" fill="#1B1663" text-anchor="middle">
+                      2027.01.09 SAT – 01.10 SUN
+                    </text>
+                  </svg>
+
+                  <div class="mt-1 pt-1.5 border-t border-[#1B1663]/15 text-[10px] font-bold tracking-[0.14em] text-[#1B1663] relative z-10">
+                    NAVER ARENA at INSPIRE · ODE ENTERTAINMENT
+                  </div>
+                </div>
               </div>
-              <span class="text-xs text-mocha font-medium">✈ BR170</span>
-              <div>
-                <div class="text-[10px] text-mocha">仁川 T1</div>
-                <div class="font-editorial text-xl font-bold text-espresso">10:30</div>
+
+              <div class="mt-3 flex items-center justify-between px-1 text-xs text-mocha">
+                <span class="font-editorial italic font-bold text-sm text-espresso">忙 · 令 · 豆 · 袖 · 保</span>
+                <span class="tracking-wider text-[11px] font-medium">Seoul &amp; Incheon</span>
               </div>
             </div>
-            <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">抵韓後赴青丘站民宿放行李，與先到的「豆、袖」會合。</p>
           </div>
 
-          <!-- 回程 -->
-          <div class="bg-cream/85 border border-latte rounded-xl p-3">
-            <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/13 (三)</div>
-            <div class="flex items-center justify-between text-center">
-              <div>
-                <div class="text-[10px] text-mocha">仁川 T1</div>
-                <div class="font-editorial text-xl font-bold text-espresso">19:45</div>
+          <!-- 多組出發與全員集合倒數計時器 -->
+          <div class="bg-oatmeal/80 border border-latte rounded-2xl p-4 space-y-3">
+            <div class="text-center text-xs tracking-wider text-espresso font-bold">
+              ⏳ 2027 首爾追星出發＆集合倒數（即時同步）
+            </div>
+
+            <!-- 主視覺倒數：主要集合日 2027/01/10 02:00 KST -->
+            <div class="bg-white border border-latte rounded-xl p-3 text-center shadow-sm">
+              <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2">
+                <span class="px-2 py-0.5 rounded-full bg-destiPink/20 border border-destiPink/45 text-[11px] font-bold text-espresso">主要集合日</span>
+                <span class="text-xs sm:text-sm font-bold text-espresso">距離全員 5 人首爾集合（01/10 02:00）還有</span>
               </div>
-              <span class="text-xs text-mocha font-medium">✈ BR159</span>
-              <div>
-                <div class="text-[10px] text-mocha">桃園 T2</div>
-                <div class="font-editorial text-xl font-bold text-espresso">21:40</div>
+              <div id="cd-main-grid" class="grid grid-cols-4 gap-2 max-w-[320px] mx-auto">
+                <div class="bg-cream border border-latte rounded-lg py-1.5 px-1">
+                  <div id="cd-main-days" class="font-editorial text-xl sm:text-2xl font-bold text-espresso">--</div>
+                  <div class="text-[10px] text-mocha font-bold">DAYS</div>
+                </div>
+                <div class="bg-cream border border-latte rounded-lg py-1.5 px-1">
+                  <div id="cd-main-hours" class="font-editorial text-xl sm:text-2xl font-bold text-espresso">--</div>
+                  <div class="text-[10px] text-mocha font-bold">HRS</div>
+                </div>
+                <div class="bg-cream border border-latte rounded-lg py-1.5 px-1">
+                  <div id="cd-main-mins" class="font-editorial text-xl sm:text-2xl font-bold text-espresso">--</div>
+                  <div class="text-[10px] text-mocha font-bold">MIN</div>
+                </div>
+                <div class="bg-cream border border-latte rounded-lg py-1.5 px-1">
+                  <div id="cd-main-secs" class="font-editorial text-xl sm:text-2xl font-bold text-espresso">--</div>
+                  <div class="text-[10px] text-mocha font-bold">SEC</div>
+                </div>
+              </div>
+              <p id="cd-main-status" class="hidden text-xs font-bold mt-1.5 text-espresso"></p>
+            </div>
+
+            <!-- 三組分批起飛倒數：豆、袖 / 忙 / 保、令 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="bg-white border border-latte rounded-xl p-2.5 text-center">
+                <div class="text-xs font-bold text-espresso">🛫 豆、袖起飛</div>
+                <div class="text-[10px] text-mocha mt-0.5 mb-1.5">01/08 (五) 07:05 長榮</div>
+                <div id="cd-dousiu-text" class="font-editorial text-sm sm:text-base font-bold text-espresso bg-cream border border-latte rounded-lg py-1 px-1.5">
+                  --天 --時 --分 --秒
+                </div>
+              </div>
+
+              <div class="bg-white border border-latte rounded-xl p-2.5 text-center">
+                <div class="text-xs font-bold text-espresso">🛫 忙起飛</div>
+                <div class="text-[10px] text-mocha mt-0.5 mb-1.5">01/09 (六) 07:05 長榮</div>
+                <div id="cd-mang-text" class="font-editorial text-sm sm:text-base font-bold text-espresso bg-cream border border-latte rounded-lg py-1 px-1.5">
+                  --天 --時 --分 --秒
+                </div>
+              </div>
+
+              <div class="bg-white border border-latte rounded-xl p-2.5 text-center">
+                <div class="text-xs font-bold text-espresso">🛫 保、令起飛</div>
+                <div class="text-[10px] text-mocha mt-0.5 mb-1.5">01/09 (六) 20:00 虎航</div>
+                <div id="cd-baoling-text" class="font-editorial text-sm sm:text-base font-bold text-espresso bg-cream border border-latte rounded-lg py-1 px-1.5">
+                  --天 --時 --分 --秒
+                </div>
               </div>
             </div>
-            <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">01/13 約 16:00 從弘大／青丘民宿出發赴機場（與豆同班機）。</p>
+          </div>
+
+          <!-- 快速跳轉快捷按鈕 -->
+          <div class="mt-5 pt-4 border-t border-latte flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onclick="switchPage('itinerary')" class="cafe-btn bg-espresso text-white px-4 py-2 text-xs font-bold cursor-pointer">
+              查看每日行程 ➔
+            </button>
+            <button type="button" onclick="switchPage('flights')" class="cafe-btn bg-cream text-espresso px-4 py-2 text-xs font-bold cursor-pointer hover:bg-oatmeal">
+              成員航班時刻
+            </button>
+            <button type="button" onclick="switchPage('stay')" class="cafe-btn bg-cream text-espresso px-4 py-2 text-xs font-bold cursor-pointer hover:bg-oatmeal">
+              住宿＆地址複製
+            </button>
           </div>
         </div>
-      </article>
+      </section>
 
-      <!-- 卡片 2：豆（1/8 去、1/13 與忙同班機長榮回） -->
-      <article class="cafe-card p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-destiPink/25 border border-destiPink/45 flex items-center justify-center text-xs font-bold text-espresso">豆</span>
-            <h3 class="font-bold text-base text-espresso">豆（1人｜1/8 先抵韓・1/13 晚班回）</h3>
-          </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-evaGreen/15 border border-evaGreen/40 text-xs font-bold text-espresso">長榮航空 EVA Air（來回）</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- 去程 -->
-          <div class="bg-cream/85 border border-latte rounded-xl p-3">
-            <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/08 (五)</div>
-            <div class="flex items-center justify-between text-center">
-              <div>
-                <div class="text-[10px] text-mocha">桃園 T2</div>
-                <div class="font-editorial text-xl font-bold text-espresso">07:05</div>
-              </div>
-              <span class="text-xs text-mocha font-medium">✈ BR170</span>
-              <div>
-                <div class="text-[10px] text-mocha">仁川 T1</div>
-                <div class="font-editorial text-xl font-bold text-espresso">10:30</div>
-              </div>
+      <!-- ============================================================ -->
+      <!-- 分頁 2：行前準備清單                                         -->
+      <!-- ============================================================ -->
+      <section id="page-packing" class="page-section">
+        <div class="cafe-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">行前準備（首爾1月天氣＆追星裝備）</h2>
+              <p class="text-xs text-mocha mt-0.5">首爾 1 月平均約 -6°C ～ 2°C（室外乾冷、室內暖氣強），可打勾記錄打包進度</p>
             </div>
-            <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">與「袖」同天同機先抵首爾，赴青丘站民宿接應。</p>
+            <button id="reset-packing-btn" type="button" class="cafe-btn bg-cream px-3 py-1 text-xs font-medium text-mocha hover:text-espresso shrink-0 cursor-pointer">
+              重設
+            </button>
           </div>
 
-          <!-- 回程 -->
-          <div class="bg-cream/85 border border-latte rounded-xl p-3">
-            <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/13 (三)</div>
-            <div class="flex items-center justify-between text-center">
-              <div>
-                <div class="text-[10px] text-mocha">仁川 T1</div>
-                <div class="font-editorial text-xl font-bold text-espresso">19:45</div>
-              </div>
-              <span class="text-xs text-mocha font-medium">✈ BR159</span>
-              <div>
-                <div class="text-[10px] text-mocha">桃園 T2</div>
-                <div class="font-editorial text-xl font-bold text-espresso">21:40</div>
-              </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs text-mocha">
+              <span>打包進度</span>
+              <span id="packing-progress-text" class="font-bold text-espresso">0 / 12 項完成</span>
             </div>
-            <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">與「忙」同天同班機返台，01/13 約 16:00 赴機場。</p>
-          </div>
-        </div>
-      </article>
-
-  <!-- 卡片 3：袖（1/8 去、1/11 晚班酷航回） -->
-      <article class="cafe-card p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-destiPurple/25 border border-destiPurple/45 flex items-center justify-center text-xs font-bold text-espresso">袖</span>
-            <h3 class="font-bold text-base text-espresso">袖（1人｜1/8 先抵韓・1/11 晚班回）</h3>
-          </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-destiPurple/15 border border-destiPurple/40 text-xs font-bold text-espresso">長榮去 · 酷航回</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- 去程 -->
-          <div class="bg-cream/85 border border-latte rounded-xl p-3">
-            <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/08 (五)</div>
-            <div class="flex items-center justify-between text-center">
-              <div>
-                <div class="text-[10px] text-mocha">桃園 T2</div>
-                <div class="font-editorial text-xl font-bold text-espresso">07:05</div>
-              </div>
-              <span class="text-xs text-mocha font-medium">✈ 長榮 BR170</span>
-              <div>
-                <div class="text-[10px] text-mocha">仁川 T1</div>
-                <div class="font-editorial text-xl font-bold text-espresso">10:30</div>
-              </div>
+            <div class="w-full h-2 bg-oatmeal rounded-full overflow-hidden">
+              <div id="packing-progress-bar" class="h-full bg-gradient-to-r from-destiBlue to-destiPurple rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
-            <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">與「豆」同天同機先抵首爾，赴青丘站民宿接應。</p>
           </div>
 
-          <!-- 回程 -->
-          <div class="bg-cream/85 border border-latte rounded-xl p-3">
-            <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/11 (一)</div>
-            <div class="flex items-center justify-between text-center">
-              <div>
-                <div class="text-[10px] text-mocha">仁川 T1</div>
-                <div class="font-editorial text-xl font-bold text-espresso">22:35</div>
-              </div>
-              <span class="text-xs text-mocha font-medium">✈ 酷航 TR873</span>
-              <div>
-                <div class="text-[10px] text-mocha">桃園 T1</div>
-                <div class="font-editorial text-xl font-bold text-espresso">00:35</div>
-              </div>
-            </div>
-            <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">約 18:30–19:00 從市區／青丘民宿拿行李赴仁川 T1（隔日凌晨抵台）。</p>
-          </div>
+          <div id="packing-items" class="space-y-4"></div>
         </div>
-      </article>
+      </section>
 
-      <!-- 卡片 4：令、保（1/9 晚班去、1/15 多留一晚回） -->
-      <article class="cafe-card p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <span class="w-7 h-7 rounded-full bg-destiBlue/25 border border-destiBlue/45 flex items-center justify-center text-xs font-bold text-espresso">令</span>
-            <span class="w-7 h-7 rounded-full bg-destiCoral/25 border border-destiCoral/45 flex items-center justify-center text-xs font-bold text-espresso">保</span>
-            <h3 class="font-bold text-base text-espresso ml-1">令、保（2人｜1/9 晚班去・1/15 回）</h3>
-          </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-oatmeal border border-latte text-xs font-bold text-espresso">台灣虎航 Tigerair</span>
+      <!-- ============================================================ -->
+      <!-- 分頁 3：成員航班                                             -->
+      <!-- ============================================================ -->
+      <section id="page-flights" class="page-section space-y-4">
+        <div class="flex items-baseline justify-between px-1">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">成員航班</h2>
+          <span class="font-editorial italic text-sm text-mocha">5 Members · Flight Passes</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- 去程 -->
-          <div class="bg-cream/85 border border-latte rounded-xl p-3">
-            <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/09 (六)</div>
-            <div class="flex items-center justify-between text-center">
-              <div>
-                <div class="text-[10px] text-mocha">桃園 TPE</div>
-                <div class="font-editorial text-xl font-bold text-espresso">20:00</div>
-              </div>
-              <span class="text-xs text-mocha font-medium">✈ 虎航 IT602</span>
-              <div>
-                <div class="text-[10px] text-mocha">仁川 ICN</div>
-                <div class="font-editorial text-xl font-bold text-espresso">23:30</div>
-              </div>
-            </div>
-            <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">深夜進市區至青丘站民宿，01/10 02:00 全員 5 人大集合。</p>
-          </div>
-
-          <!-- 回程 -->
-          <div class="bg-cream/85 border border-latte rounded-xl p-3">
-            <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/15 (五)</div>
-            <div class="flex items-center justify-between text-center">
-              <div>
-                <div class="text-[10px] text-mocha">仁川 ICN</div>
-                <div class="font-editorial text-xl font-bold text-espresso">00:30</div>
-              </div>
-              <span class="text-xs text-mocha font-medium">✈ 虎航 IT603</span>
-              <div>
-                <div class="text-[10px] text-mocha">桃園 TPE</div>
-                <div class="font-editorial text-xl font-bold text-espresso">02:15</div>
-              </div>
-            </div>
-            <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">多留 1 晚！01/14 20:00 領行李出發赴機場（提早 3 小時抵 T1）。</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- 3.5 仁川機場夜間巴士指南 -->
-    <section id="night-bus" class="space-y-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
-        <div>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">仁川機場夜間巴士指南</h2>
-          <p class="text-xs text-mocha mt-0.5">點擊下方路線按鈕，即可查看沿途站點、乘車月台與時刻表</p>
-        </div>
-        <a href="https://www.airport.kr/ap_ch/1702/subview.do" target="_blank" rel="noopener noreferrer"
-           class="cafe-btn bg-white px-3 py-1 text-xs font-bold text-espresso inline-flex items-center gap-1 hover:bg-oatmeal">
-          <span>🌐 仁川機場官網時刻表</span>
-          <span>↗</span>
-        </a>
-      </div>
-
-      <article class="cafe-card p-5 sm:p-6 space-y-5">
-        <div>
-          <div class="text-xs font-bold text-mocha mb-2">請點選欲查詢的運行路線：</div>
-          <div id="bus-route-tabs" role="tablist" aria-label="仁川夜間巴士路線選擇" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-        </div>
-
-        <div id="bus-route-detail" role="tabpanel" class="cafe-subcard p-4 sm:p-5 space-y-4"></div>
-
-        <div class="border-t border-latte pt-4 space-y-2.5">
+        <!-- 卡片 1：忙（1/9 去、1/13 回，來回皆長榮） -->
+        <article class="cafe-card p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-posterGold/35 border border-posterGold/70 flex items-center justify-center text-xs font-bold text-espresso">忙</span>
+              <h3 class="font-bold text-base text-espresso">忙（1人｜1/9 早班去・1/13 晚班回）</h3>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-evaGreen/15 border border-evaGreen/40 text-xs font-bold text-espresso">長榮航空 EVA Air（來回）</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-cream/85 border border-latte rounded-xl p-3">
+              <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/09 (六)</div>
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <div class="text-[10px] text-mocha">桃園 T2</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">07:05</div>
+                </div>
+                <span class="text-xs text-mocha font-medium">✈ BR170</span>
+                <div>
+                  <div class="text-[10px] text-mocha">仁川 T1</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">10:30</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">抵韓後赴青丘站民宿放行李，與先到的「豆、袖」會合。</p>
+            </div>
+
+            <div class="bg-cream/85 border border-latte rounded-xl p-3">
+              <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/13 (三)</div>
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <div class="text-[10px] text-mocha">仁川 T1</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">19:45</div>
+                </div>
+                <span class="text-xs text-mocha font-medium">✈ BR159</span>
+                <div>
+                  <div class="text-[10px] text-mocha">桃園 T2</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">21:40</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">01/13 約 16:00 從弘大／青丘民宿出發赴機場（與豆同班機）。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 2：豆（1/8 去、1/13 與忙同班機長榮回） -->
+        <article class="cafe-card p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-destiPink/25 border border-destiPink/45 flex items-center justify-center text-xs font-bold text-espresso">豆</span>
+              <h3 class="font-bold text-base text-espresso">豆（1人｜1/8 先抵韓・1/13 晚班回）</h3>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-evaGreen/15 border border-evaGreen/40 text-xs font-bold text-espresso">長榮航空 EVA Air（來回）</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-cream/85 border border-latte rounded-xl p-3">
+              <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/08 (五)</div>
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <div class="text-[10px] text-mocha">桃園 T2</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">07:05</div>
+                </div>
+                <span class="text-xs text-mocha font-medium">✈ BR170</span>
+                <div>
+                  <div class="text-[10px] text-mocha">仁川 T1</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">10:30</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">與「袖」同天同機先抵首爾，赴青丘站民宿接應。</p>
+            </div>
+
+            <div class="bg-cream/85 border border-latte rounded-xl p-3">
+              <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/13 (三)</div>
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <div class="text-[10px] text-mocha">仁川 T1</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">19:45</div>
+                </div>
+                <span class="text-xs text-mocha font-medium">✈ BR159</span>
+                <div>
+                  <div class="text-[10px] text-mocha">桃園 T2</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">21:40</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">與「忙」同天同班機返台，01/13 約 16:00 赴機場。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 3：袖（1/8 去、1/11 晚班酷航回 — 與其他成員完全一致的雙欄排版） -->
+        <article class="cafe-card p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-destiPurple/25 border border-destiPurple/45 flex items-center justify-center text-xs font-bold text-espresso">袖</span>
+              <h3 class="font-bold text-base text-espresso">袖（1人｜1/8 先抵韓・1/11 晚班回）</h3>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-destiPurple/15 border border-destiPurple/40 text-xs font-bold text-espresso">長榮去 · 酷航回</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- 去程 -->
+            <div class="bg-cream/85 border border-latte rounded-xl p-3">
+              <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/08 (五)</div>
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <div class="text-[10px] text-mocha">桃園 T2</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">07:05</div>
+                </div>
+                <span class="text-xs text-mocha font-medium">✈ 長榮 BR170</span>
+                <div>
+                  <div class="text-[10px] text-mocha">仁川 T1</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">10:30</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">與「豆」同天同機先抵首爾，赴青丘站民宿接應。</p>
+            </div>
+
+            <!-- 回程 -->
+            <div class="bg-cream/85 border border-latte rounded-xl p-3">
+              <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/11 (一)</div>
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <div class="text-[10px] text-mocha">仁川 T1</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">22:35</div>
+                </div>
+                <span class="text-xs text-mocha font-medium">✈ 酷航 TR873</span>
+                <div>
+                  <div class="text-[10px] text-mocha">桃園 T1</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">00:35</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">約 18:30–19:00 從市區／青丘民宿拿行李赴仁川 T1（隔日凌晨抵台）。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 4：令、保（1/9 晚班去、1/15 多留一晚回） -->
+        <article class="cafe-card p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-destiBlue/25 border border-destiBlue/45 flex items-center justify-center text-xs font-bold text-espresso">令</span>
+              <span class="w-7 h-7 rounded-full bg-destiCoral/25 border border-destiCoral/45 flex items-center justify-center text-xs font-bold text-espresso">保</span>
+              <h3 class="font-bold text-base text-espresso ml-1">令、保（2人｜1/9 晚班去・1/15 回）</h3>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-oatmeal border border-latte text-xs font-bold text-espresso">台灣虎航 Tigerair</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-cream/85 border border-latte rounded-xl p-3">
+              <div class="text-[11px] font-bold text-espresso mb-1.5">🛫 去程｜2027/01/09 (六)</div>
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <div class="text-[10px] text-mocha">桃園 TPE</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">20:00</div>
+                </div>
+                <span class="text-xs text-mocha font-medium">✈ 虎航 IT602</span>
+                <div>
+                  <div class="text-[10px] text-mocha">仁川 ICN</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">23:30</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">深夜進市區至青丘站民宿，01/10 02:00 全員 5 人大集合。</p>
+            </div>
+
+            <div class="bg-cream/85 border border-latte rounded-xl p-3">
+              <div class="text-[11px] font-bold text-espresso mb-1.5">🛬 回程｜2027/01/15 (五)</div>
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <div class="text-[10px] text-mocha">仁川 ICN</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">00:30</div>
+                </div>
+                <span class="text-xs text-mocha font-medium">✈ 虎航 IT603</span>
+                <div>
+                  <div class="text-[10px] text-mocha">桃園 TPE</div>
+                  <div class="font-editorial text-xl font-bold text-espresso">02:15</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha mt-1.5 pt-1.5 border-t border-latte/70">多留 1 晚！01/14 20:00 領行李出發赴機場（提早 3 小時抵 T1）。</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 分頁 4：仁川機場夜間巴士指南                                 -->
+      <!-- ============================================================ -->
+      <section id="page-night-bus" class="page-section space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">仁川機場夜間巴士指南</h2>
+            <p class="text-xs text-mocha mt-0.5">點擊下方路線按鈕，即可查看沿途站點、乘車月台與時刻表</p>
+          </div>
+          <a href="https://www.airport.kr/ap_ch/1702/subview.do" target="_blank" rel="noopener noreferrer"
+             class="cafe-btn bg-white px-3 py-1 text-xs font-bold text-espresso inline-flex items-center gap-1 hover:bg-oatmeal">
+            <span>🌐 仁川機場官網時刻表</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <article class="cafe-card p-5 sm:p-6 space-y-5">
+          <div>
+            <div class="text-xs font-bold text-mocha mb-2">請點選欲查詢的運行路線：</div>
+            <div id="bus-route-tabs" role="tablist" aria-label="仁川夜間巴士路線選擇" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+
+          <div id="bus-route-detail" role="tabpanel" class="cafe-subcard p-4 sm:p-5 space-y-4"></div>
+
+          <div class="border-t border-latte pt-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-xs sm:text-sm text-espresso">
+                🗺️ 仁川機場第一航廈 (T1) 1F 夜間巴士搭乘區位置
+              </div>
+              <span class="text-[11px] text-mocha">出境大廳 1樓 外側首爾巴士區</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-cream border border-latte rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="leading-snug">
+                  <div class="font-bold text-espresso">📍 1F 6A 站牌（主推 N6002）</div>
+                  <div class="text-[11px] text-mocha mt-0.5">靠近 6 號出口</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-destiBlue/20 border border-destiBlue/40 font-bold text-espresso whitespace-nowrap shrink-0">
+                  N6000 · N6002
+                </span>
+              </div>
+
+              <div class="bg-cream border border-latte rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="leading-snug">
+                  <div class="font-bold text-espresso">📍 1F 3B 站牌（備用 N6701）</div>
+                  <div class="text-[11px] text-mocha mt-0.5">靠近 3・4 號出口</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-destiPurple/20 border border-destiPurple/40 font-bold text-espresso whitespace-nowrap shrink-0">
+                  N6701 · N6703
+                </span>
+              </div>
+            </div>
+
+            <div class="bg-white border border-latte p-2 rounded-xl overflow-hidden shadow-sm">
+              <img
+                src="airportmap.png"
+                alt="仁川機場第一航廈 1F 夜間巴士搭乘區地圖（3B 與 6A 站牌）"
+                class="w-full h-auto rounded-lg"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <div style="display:none;" class="bg-oatmeal/60 rounded-lg p-3 text-center text-xs text-mocha">
+                💡 提示：出關後從 1 樓 <strong>3～4 號出口</strong>（往 3B 站牌）或 <strong>6 號出口</strong>（往 6A 站牌）走出航廈即可看到「首爾巴士」指示牌（請確認 <code class="bg-white px-1 rounded border border-latte">airportmap.png</code> 已上傳至 GitHub 同資料夾）。
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 分頁 5：每日行程時間軸                                       -->
+      <!-- ============================================================ -->
+      <section id="page-itinerary" class="page-section space-y-4">
+        <div class="flex items-baseline justify-between px-1">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">每日行程時間軸</h2>
+          <span class="font-editorial italic text-sm text-mocha">Daily Itinerary</span>
+        </div>
+
+        <div id="day-tabs" role="tablist" aria-label="行程日期選擇" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+
+        <div class="flex flex-wrap items-center gap-1.5 px-1 text-[11px] text-mocha">
+          <span>交通方式：</span>
+          <span class="px-2 py-0.5 rounded-full bg-destiBlue/15 text-espresso border border-destiBlue/35">🚇 地鐵</span>
+          <span class="px-2 py-0.5 rounded-full bg-destiCoral/15 text-espresso border border-destiCoral/35">🚄 AREX快線</span>
+          <span class="px-2 py-0.5 rounded-full bg-destiPink/15 text-espresso border border-destiPink/35">🚌 機場巴士</span>
+          <span class="px-2 py-0.5 rounded-full bg-destiPurple/15 text-espresso border border-destiPurple/35">🚐 專車包車</span>
+          <span class="px-2 py-0.5 rounded-full bg-oatmeal text-espresso border border-latte">🚶 步行</span>
+        </div>
+
+        <div id="itinerary-content" role="tabpanel" class="cafe-card p-5 sm:p-6"></div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 分頁 6：住宿地點＆重點店家韓文地址複製                       -->
+      <!-- ============================================================ -->
+      <section id="page-stay" class="page-section">
+        <div class="cafe-card p-5 sm:p-6 space-y-5">
+          <div class="flex items-baseline justify-between">
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">住宿</h2>
+              <p class="text-xs text-mocha mt-0.5">連住 5 晚（2027/01/09 – 01/14）｜青丘站出口 1 分鐘</p>
+            </div>
+            <span class="font-editorial italic text-sm text-mocha">Accommodation</span>
+          </div>
+
+          <!-- 青丘站雙臥室民宿卡片 -->
+          <article class="cafe-subcard p-4 sm:p-5 space-y-4 relative">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-0.5 rounded-full bg-espresso text-white text-xs font-bold">首爾中區青丘站雙臥室民宿</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-oatmeal border border-latte text-[11px] font-bold text-espresso">5號線・6號線交會｜3張雙人床</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-white border border-latte p-2 pb-2.5 rounded-xl shadow-sm">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-oatmeal/70 relative flex items-center justify-center">
+                  <img
+                    src="home1room1.avif"
+                    alt="青丘站民宿主臥室（兩張雙人床）"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div style="display:none;" class="flex-col items-center justify-center text-center p-3 text-mocha">
+                    <span class="text-xl mb-1">📷</span>
+                    <span class="text-[11px] font-bold text-espresso">請上傳 home1room1.avif</span>
+                  </div>
+                </div>
+                <div class="mt-1.5 px-1 flex items-center justify-between text-[11px] text-mocha">
+                  <span class="font-bold text-espresso">主臥室（雙人床 ×2）</span>
+                  <span>韓系純白採光</span>
+                </div>
+              </div>
+
+              <div class="bg-white border border-latte p-2 pb-2.5 rounded-xl shadow-sm">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-oatmeal/70 relative flex items-center justify-center">
+                  <img
+                    src="home1room2.avif"
+                    alt="青丘站民宿次臥室（雙人床）"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div style="display:none;" class="flex-col items-center justify-center text-center p-3 text-mocha">
+                    <span class="text-xl mb-1">📷</span>
+                    <span class="text-[11px] font-bold text-espresso">請上傳 home1room2.avif</span>
+                  </div>
+                </div>
+                <div class="mt-1.5 px-1 flex items-center justify-between text-[11px] text-mocha">
+                  <span class="font-bold text-espresso">次臥室（雙人床 ×1）</span>
+                  <span>共 3 張大床</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-latte rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-latte/70 pb-2">
+                <span class="text-xs font-bold text-espresso">💰 5 晚房價總額</span>
+                <span class="font-editorial text-xl font-bold text-espresso">NT$ 12,950</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="bg-cream border border-latte rounded-xl py-2 px-1">
+                  <div class="text-[11px] text-mocha">袖（住 3 晚）</div>
+                  <div class="font-bold text-espresso mt-0.5">約 $1,554 <span class="text-[10px] font-normal text-mocha">/人</span></div>
+                </div>
+                <div class="bg-cream border border-latte rounded-xl py-2 px-1">
+                  <div class="text-[11px] text-mocha">忙・豆（住 4 晚）</div>
+                  <div class="font-bold text-espresso mt-0.5">約 $2,202 <span class="text-[10px] font-normal text-mocha">/人</span></div>
+                </div>
+                <div class="bg-cream border border-latte rounded-xl py-2 px-1">
+                  <div class="text-[11px] text-mocha">保・令（住 5 晚）</div>
+                  <div class="font-bold text-espresso mt-0.5">約 $3,498 <span class="text-[10px] font-normal text-mocha">/人</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3 py-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] text-mocha">Naver Map 完整韓文地址（郵遞區號 04610）</div>
+                  <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 중구 다산로29길 14 401호</div>
+                </div>
+                <button type="button" onclick="copyText('서울 중구 다산로29길 14 401호', '已複製民宿地址：서울 중구 다산로29길 14 401호')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3 py-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] text-mocha">給計程車司機看（請載我去青丘站）</div>
+                  <div class="font-bold text-xs sm:text-sm text-espresso truncate">청구역으로 가주세요 (다산로29길 14)</div>
+                </div>
+                <button type="button" onclick="copyText('청구역으로 가주세요 (다산로29길 14)', '已複製計程車司機用語')" class="cafe-btn bg-espresso px-3 py-1 text-xs font-bold text-white shrink-0 hover:bg-espresso/90 cursor-pointer">複製</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 常用景點韓文地址快速複製區 -->
+          <div class="bg-oatmeal/75 border border-latte rounded-2xl p-4 space-y-2">
             <div class="font-bold text-xs sm:text-sm text-espresso">
-              🗺️ 仁川機場第一航廈 (T1) 1F 夜間巴士搭乘區位置
+              📋 行程重點店家韓文地址一鍵複製
             </div>
-            <span class="text-[11px] text-mocha">出境大廳 1樓 外側首爾巴士區</span>
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="bg-cream border border-latte rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <div class="leading-snug">
-                <div class="font-bold text-espresso">📍 1F 6A 站牌（主推 N6002）</div>
-                <div class="text-[11px] text-mocha mt-0.5">靠近 6 號出口</div>
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 2 弘大肉夢總店（육몽 홍대본점）</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 마포구 서교동 355-13</div>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-destiBlue/20 border border-destiBlue/40 font-bold text-espresso whitespace-nowrap shrink-0">
-                N6000 · N6002
-              </span>
+              <button type="button" onclick="copyText('서울 마포구 서교동 355-13', '已複製肉夢弘大總店地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
             </div>
 
-            <div class="bg-cream border border-latte rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <div class="leading-snug">
-                <div class="font-bold text-espresso">📍 1F 3B 站牌（備用 N6701）</div>
-                <div class="text-[11px] text-mocha mt-0.5">靠近 3・4 號出口</div>
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 3 聖水 Bisabeol 全州黃豆芽湯飯</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 성수동1가 656-448</div>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-destiPurple/20 border border-destiPurple/40 font-bold text-espresso whitespace-nowrap shrink-0">
-                N6701 · N6703
-              </span>
+              <button type="button" onclick="copyText('서울 성동구 성수동1가 656-448', '已複製 Bisabeol 黃豆芽湯飯地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
             </div>
-          </div>
 
-          <div class="bg-white border border-latte p-2 rounded-xl overflow-hidden shadow-sm">
-            <img
-              src="airportmap.png"
-              alt="仁川機場第一航廈 1F 夜間巴士搭乘區地圖（3B 與 6A 站牌）"
-              class="w-full h-auto rounded-lg"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-            />
-            <div style="display:none;" class="bg-oatmeal/60 rounded-lg p-3 text-center text-xs text-mocha">
-              💡 提示：出關後從 1 樓 <strong>3～4 號出口</strong>（往 3B 站牌）或 <strong>6 號出口</strong>（往 6A 站牌）走出航廈即可看到「首爾巴士」指示牌（請確認 <code class="bg-white px-1 rounded border border-latte">airportmap.png</code> 已上傳至 GitHub 同資料夾）。
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- 4. 每日行程時間軸 -->
-    <section id="itinerary" class="space-y-4">
-      <div class="flex items-baseline justify-between px-1">
-        <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">每日行程時間軸</h2>
-        <span class="font-editorial italic text-sm text-mocha">Daily Itinerary</span>
-      </div>
-
-      <div id="day-tabs" role="tablist" aria-label="行程日期選擇" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
-
-      <div class="flex flex-wrap items-center gap-1.5 px-1 text-[11px] text-mocha">
-        <span>交通方式：</span>
-        <span class="px-2 py-0.5 rounded-full bg-destiBlue/15 text-espresso border border-destiBlue/35">🚇 地鐵</span>
-        <span class="px-2 py-0.5 rounded-full bg-destiCoral/15 text-espresso border border-destiCoral/35">🚄 AREX快線</span>
-        <span class="px-2 py-0.5 rounded-full bg-destiPink/15 text-espresso border border-destiPink/35">🚌 機場巴士</span>
-        <span class="px-2 py-0.5 rounded-full bg-destiPurple/15 text-espresso border border-destiPurple/35">🚐 專車包車</span>
-        <span class="px-2 py-0.5 rounded-full bg-oatmeal text-espresso border border-latte">🚶 步行</span>
-      </div>
-
-      <div id="itinerary-content" role="tabpanel" class="cafe-card p-5 sm:p-6"></div>
-    </section>
-
-    <!-- 5. 住宿（首爾中區青丘站雙臥室民宿） -->
-    <section id="stay" class="cafe-card p-5 sm:p-6 space-y-5">
-      <div class="flex items-baseline justify-between">
-        <div>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">住宿</h2>
-          <p class="text-xs text-mocha mt-0.5">連住 5 晚（2027/01/09 – 01/14）｜青丘站出口 1 分鐘</p>
-        </div>
-        <span class="font-editorial italic text-sm text-mocha">Accommodation</span>
-      </div>
-
-      <!-- 青丘站雙臥室民宿卡片 -->
-      <article class="cafe-subcard p-4 sm:p-5 space-y-4 relative">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="px-3 py-0.5 rounded-full bg-espresso text-white text-xs font-bold">首爾中區青丘站雙臥室民宿</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-oatmeal border border-latte text-[11px] font-bold text-espresso">5號線・6號線交會｜3張雙人床</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-white border border-latte p-2 pb-2.5 rounded-xl shadow-sm">
-            <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-oatmeal/70 relative flex items-center justify-center">
-              <img
-                src="home1room1.avif"
-                alt="青丘站民宿主臥室（兩張雙人床）"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div style="display:none;" class="flex-col items-center justify-center text-center p-3 text-mocha">
-                <span class="text-xl mb-1">📷</span>
-                <span class="text-[11px] font-bold text-espresso">請上傳 home1room1.avif</span>
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 3 李東海 HARU COFFEE HOUSE（哈魯）</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 아차산로11가길 3</div>
               </div>
+              <button type="button" onclick="copyText('서울 성동구 아차산로11가길 3', '已複製東海 HARU 地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
             </div>
-            <div class="mt-1.5 px-1 flex items-center justify-between text-[11px] text-mocha">
-              <span class="font-bold text-espresso">主臥室（雙人床 ×2）</span>
-              <span>韓系純白採光</span>
-            </div>
-          </div>
 
-          <div class="bg-white border border-latte p-2 pb-2.5 rounded-xl shadow-sm">
-            <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-oatmeal/70 relative flex items-center justify-center">
-              <img
-                src="home1room2.avif"
-                alt="青丘站民宿次臥室（雙人床）"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div style="display:none;" class="flex-col items-center justify-center text-center p-3 text-mocha">
-                <span class="text-xl mb-1">📷</span>
-                <span class="text-[11px] font-bold text-espresso">請上傳 home1room2.avif</span>
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 3 縫隙拉麵 聖水店（틈새라면 성수점）</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 성수일로 11-1</div>
               </div>
+              <button type="button" onclick="copyText('서울 성동구 성수일로 11-1', '已複製縫隙拉麵聖水店地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
             </div>
-            <div class="mt-1.5 px-1 flex items-center justify-between text-[11px] text-mocha">
-              <span class="font-bold text-espresso">次臥室（雙人床 ×1）</span>
-              <span>共 3 張大床</span>
+
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 3 MUSINSA MEGASTORE 聖水</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 성수이로 62</div>
+              </div>
+              <button type="button" onclick="copyText('서울 성동구 성수이로 62', '已複製 MUSINSA 聖水地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 3 金鐘雲(藝聲) Mouse Rabbit（鼠兔）</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 광진구 능동로11길 10</div>
+              </div>
+              <button type="button" onclick="copyText('서울 광진구 능동로11길 10', '已複製藝聲鼠兔地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 4 江南奉恩寺（봉은사）</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 강남구 봉은사로 531</div>
+              </div>
+              <button type="button" onclick="copyText('서울 강남구 봉은사로 531', '已複製奉恩寺地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 4 明洞 chaakan 女鞋</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 중구 명동8나길 25</div>
+              </div>
+              <button type="button" onclick="copyText('서울 중구 명동8나길 25', '已複製 chaakan 地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 5 弘大 Revoir Custom Brush 刷具</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 마포구 와우산로 91</div>
+              </div>
+              <button type="button" onclick="copyText('서울 마포구 와우산로 91', '已複製刷具店地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 6 金浦厲旭 Forest for Rest 森林</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">경기도 김포시 김포한강2로 41</div>
+              </div>
+              <button type="button" onclick="copyText('경기도 김포시 김포한강2로 41', '已複製厲旭咖啡廳地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] text-mocha">Day 6 On Store 漢南洞旗艦店</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 용산구 이태원로 240</div>
+              </div>
+              <button type="button" onclick="copyText('서울 용산구 이태원로 240', '已複製 On Store 漢南洞地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">複製</button>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="bg-white border border-latte rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between border-b border-latte/70 pb-2">
-            <span class="text-xs font-bold text-espresso">💰 5 晚房價總額</span>
-            <span class="font-editorial text-xl font-bold text-espresso">NT$ 12,950</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-center text-xs">
-            <div class="bg-cream border border-latte rounded-xl py-2 px-1">
-              <div class="text-[11px] text-mocha">袖（住 3 晚）</div>
-              <div class="font-bold text-espresso mt-0.5">約 $1,554 <span class="text-[10px] font-normal text-mocha">/人</span></div>
-            </div>
-            <div class="bg-cream border border-latte rounded-xl py-2 px-1">
-              <div class="text-[11px] text-mocha">忙・豆（住 4 晚）</div>
-              <div class="font-bold text-espresso mt-0.5">約 $2,202 <span class="text-[10px] font-normal text-mocha">/人</span></div>
-            </div>
-            <div class="bg-cream border border-latte rounded-xl py-2 px-1">
-              <div class="text-[11px] text-mocha">保・令（住 5 晚）</div>
-              <div class="font-bold text-espresso mt-0.5">約 $3,498 <span class="text-[10px] font-normal text-mocha">/人</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="space-y-2 text-xs">
-          <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3 py-2">
-            <div class="min-w-0">
-              <div class="text-[11px] text-mocha">Naver Map 完整韓文地址（郵遞區號 04610）</div>
-              <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 중구 다산로29길 14 401호</div>
-            </div>
-            <button type="button" onclick="copyText('서울 중구 다산로29길 14 401호', '已複製民宿地址：서울 중구 다산로29길 14 401호')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-          </div>
-          <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3 py-2">
-            <div class="min-w-0">
-              <div class="text-[11px] text-mocha">給計程車司機看（請載我去青丘站）</div>
-              <div class="font-bold text-xs sm:text-sm text-espresso truncate">청구역으로 가주세요 (다산로29길 14)</div>
-            </div>
-            <button type="button" onclick="copyText('청구역으로 가주세요 (다산로29길 14)', '已複製計程車司機用語')" class="cafe-btn bg-espresso px-3 py-1 text-xs font-bold text-white shrink-0 hover:bg-espresso/90">複製</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- 常用景點韓文地址快速複製區 -->
-      <div class="bg-oatmeal/75 border border-latte rounded-2xl p-4 space-y-2">
-        <div class="font-bold text-xs sm:text-sm text-espresso">
-          📋 行程重點店家韓文地址一鍵複製
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 2 弘大肉夢總店（육몽 홍대본점）</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 마포구 서교동 355-13</div>
-          </div>
-          <button type="button" onclick="copyText('서울 마포구 서교동 355-13', '已複製肉夢弘大總店地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 3 聖水 Bisabeol 全州黃豆芽湯飯</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 성수동1가 656-448</div>
-          </div>
-          <button type="button" onclick="copyText('서울 성동구 성수동1가 656-448', '已複製 Bisabeol 黃豆芽湯飯地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 3 李東海 HARU COFFEE HOUSE（哈魯）</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 아차산로11가길 3</div>
-          </div>
-          <button type="button" onclick="copyText('서울 성동구 아차산로11가길 3', '已複製東海 HARU 地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 3 縫隙拉麵 聖水店（틈새라면 성수점）</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 성수일로 11-1</div>
-          </div>
-          <button type="button" onclick="copyText('서울 성동구 성수일로 11-1', '已複製縫隙拉麵聖水店地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 3 MUSINSA MEGASTORE 聖水</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 성동구 성수이로 62</div>
-          </div>
-          <button type="button" onclick="copyText('서울 성동구 성수이로 62', '已複製 MUSINSA 聖水地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 3 金鐘雲(藝聲) Mouse Rabbit（鼠兔）</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 광진구 능동로11길 10</div>
-          </div>
-          <button type="button" onclick="copyText('서울 광진구 능동로11길 10', '已複製藝聲鼠兔地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 4 江南奉恩寺（봉은사）</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 강남구 봉은사로 531</div>
-          </div>
-          <button type="button" onclick="copyText('서울 강남구 봉은사로 531', '已複製奉恩寺地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 4 明洞 chaakan 女鞋</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 중구 명동8나길 25</div>
-          </div>
-          <button type="button" onclick="copyText('서울 중구 명동8나길 25', '已複製 chaakan 地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 5 弘大 Revoir Custom Brush 刷具</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 마포구 와우산로 91</div>
-          </div>
-          <button type="button" onclick="copyText('서울 마포구 와우산로 91', '已複製刷具店地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 6 金浦厲旭 Forest for Rest 森林</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">경기도 김포시 김포한강2로 41</div>
-          </div>
-          <button type="button" onclick="copyText('경기도 김포시 김포한강2로 41', '已複製厲旭咖啡廳地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-white border border-latte rounded-xl px-3.5 py-2">
-          <div class="min-w-0">
-            <div class="text-[11px] text-mocha">Day 6 On Store 漢南洞旗艦店</div>
-            <div class="font-bold text-xs sm:text-sm text-espresso truncate">서울 용산구 이태원로 240</div>
-          </div>
-          <button type="button" onclick="copyText('서울 용산구 이태원로 240', '已複製 On Store 漢南洞地址')" class="cafe-btn bg-cream px-3 py-1 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal">複製</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
+    </main>
+  </div>
 
   <footer class="max-w-[640px] mx-auto px-4 mt-10 text-center text-xs text-mocha space-y-1">
     <p class="font-editorial italic font-bold text-sm text-espresso">2027 SUPER JUNIOR - D&amp;E LIVE TOUR : D&amp;ESTIVAL : THE 15/15</p>
@@ -897,6 +931,43 @@
   </div>
 
   <script>
+    // ============================================================
+    // 0. 主分頁切換邏輯（支援網址 hash 記憶與自動捲動至頂端）
+    // ============================================================
+    const validPages = ['hero', 'packing', 'flights', 'night-bus', 'itinerary', 'stay'];
+
+    function switchPage(pageId, updateHash = true) {
+      if (!validPages.includes(pageId)) pageId = 'hero';
+
+      // 切換導覽列按鈕高亮狀態
+      document.querySelectorAll('.main-nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-page') === pageId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // 顯示對應分頁區塊，隱藏其他分頁
+      document.querySelectorAll('.page-section').forEach(sec => {
+        if (sec.id === `page-${pageId}`) {
+          sec.classList.remove('active');
+          void sec.offsetWidth; // 重新觸發淡入動畫
+          sec.classList.add('active');
+        } else {
+          sec.classList.remove('active');
+        }
+      });
+
+      // 同步更新網址錨點（方便複製分享特定分頁連結）
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, '', pageId === 'hero' ? window.location.pathname : `#${pageId}`);
+      }
+
+      // 切換分頁後平滑回到頂端
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     // ============================================================
     // 1. 行前準備清單（配合首爾一月嚴寒氣候 ＋ 演唱會追星裝備）
     // ============================================================
@@ -1285,14 +1356,13 @@
           }
         ]
       },
-      
       {
         dayLabel: 'Day 3',
         dateLabel: '1/11 (一)',
         fullTitle: 'Day 3｜01/11 (週一)',
         badge: '5 人 → 送別袖返台',
         badgeStyle: 'bg-destiCoral/20 text-espresso border-destiCoral/40',
-        summary: '一早先搶排東海哈魯咖啡 ➔ 中午縫隙拉麵 聖水店 ➔ MUSINSA・On 跑鞋 ➔ 建大鼠兔咖啡 ➔ 晚餐順路吃 Bisabeol 黃豆芽湯飯＋送別「袖」返台。',
+        summary: '一早先搶排東海哈魯咖啡 ➔ 中午縫隙拉麵 聖水店 ➔ MUSINSA・On 跑鞋 ➔ 建大鼠兔咖啡 ➔ 晚餐順路吃 Bisabeol 黃豆芽湯飯＋送別「袖」搭酷航 TR873 返台。',
         events: [
           {
             time: '09:15',
@@ -1344,7 +1414,6 @@
           }
         ]
       },
-
       {
         dayLabel: 'Day 4',
         dateLabel: '1/12 (二)',
@@ -1396,7 +1465,6 @@
           }
         ]
       },
-
       {
         dayLabel: 'Day 5',
         dateLabel: '1/13 (三)',
@@ -1452,7 +1520,7 @@
           }
         ]
       },
-            {
+      {
         dayLabel: 'Day 6',
         dateLabel: '1/14~15',
         fullTitle: 'Day 6｜01/14 (週四) → 01/15 (週五)',
@@ -1503,7 +1571,6 @@
 
     let activeDayIndex = 0;
 
-    // 內嵌包車均分計算機的 HTML 模板（單趟 120,000 韓元，無額外加價）
     function getCharterCalculatorHtml() {
       return `
         <div class="mt-3 bg-white border border-latte rounded-xl p-3.5 space-y-3 shadow-sm">
@@ -1525,20 +1592,18 @@
             </div>
           </div>
 
-          <!-- 分攤人數快選按鈕 -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs text-mocha font-medium">分攤人數（1~6人座）：</span>
             <div id="charter-people-btns" class="flex items-center gap-1.5">
               ${[2, 3, 4, 5, 6].map(n => `
                 <button type="button" data-people="${n}" onclick="setCharterPeople(${n})"
-                        class="charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors ${n === 5 ? 'bg-espresso text-white border-espresso' : 'bg-cream text-espresso border-latte hover:bg-oatmeal'}">
+                        class="charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors cursor-pointer ${n === 5 ? 'bg-espresso text-white border-espresso' : 'bg-cream text-espresso border-latte hover:bg-oatmeal'}">
                   ${n}人
                 </button>
               `).join('')}
             </div>
           </div>
 
-          <!-- 試算結果看板 -->
           <div class="bg-oatmeal/80 border border-latte rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-[11px] text-mocha">包車總金額：<strong id="charter-total-krw" class="text-espresso">120,000 韓元</strong></div>
@@ -1548,7 +1613,7 @@
               </div>
             </div>
             <button type="button" onclick="copyCharterSummary()"
-                    class="cafe-btn bg-espresso text-white px-3 py-1.5 text-xs font-bold shrink-0 hover:bg-espresso/90">
+                    class="cafe-btn bg-espresso text-white px-3 py-1.5 text-xs font-bold shrink-0 hover:bg-espresso/90 cursor-pointer">
               複製分帳明細
             </button>
           </div>
@@ -1563,9 +1628,9 @@
       document.querySelectorAll('.charter-ppl-btn').forEach(btn => {
         const btnN = Number(btn.getAttribute('data-people'));
         if (btnN === n) {
-          btn.className = 'charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors bg-espresso text-white border-espresso';
+          btn.className = 'charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors cursor-pointer bg-espresso text-white border-espresso';
         } else {
-          btn.className = 'charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors bg-cream text-espresso border-latte hover:bg-oatmeal';
+          btn.className = 'charter-ppl-btn w-7 h-7 rounded-full border text-xs font-bold transition-colors cursor-pointer bg-cream text-espresso border-latte hover:bg-oatmeal';
         }
       });
       calcCharterSplit();
@@ -1688,7 +1753,6 @@
       const now = Date.now();
       const endTime = new Date('2027-01-15T02:15:00+08:00').getTime();
 
-      // 1) 主倒數：主要集合日（2027/01/10 02:00 韓國時間 KST）
       const gatherTime = new Date('2027-01-10T02:00:00+09:00').getTime();
       const gridEl = document.getElementById('cd-main-grid');
       const statusEl = document.getElementById('cd-main-status');
@@ -1716,7 +1780,6 @@
         }
       }
 
-      // 2) 豆、袖起飛倒數（2027/01/08 07:05 台灣時間）
       const douSiuTime = new Date('2027-01-08T07:05:00+08:00').getTime();
       const douSiuEl = document.getElementById('cd-dousiu-text');
       if (douSiuEl) {
@@ -1729,7 +1792,6 @@
         }
       }
 
-      // 3) 忙起飛倒數（2027/01/09 07:05 台灣時間）
       const mangTime = new Date('2027-01-09T07:05:00+08:00').getTime();
       const mangEl = document.getElementById('cd-mang-text');
       if (mangEl) {
@@ -1742,7 +1804,6 @@
         }
       }
 
-      // 4) 保、令起飛倒數（2027/01/09 20:00 台灣時間）
       const baoLingTime = new Date('2027-01-09T20:00:00+08:00').getTime();
       const baoLingEl = document.getElementById('cd-baoling-text');
       if (baoLingEl) {
@@ -1800,6 +1861,14 @@
       renderItinerary(0);
       updateCountdown();
       setInterval(updateCountdown, 1000);
+
+      // 依網址 hash 決定初始開啟的分頁
+      const initialHash = window.location.hash.replace('#', '');
+      if (validPages.includes(initialHash)) {
+        switchPage(initialHash, false);
+      } else {
+        switchPage('hero', false);
+      }
     });
   </script>
 </body>
