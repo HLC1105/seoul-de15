@@ -535,7 +535,7 @@
           </div>
         </article>
 
-        <!-- 卡片 3：袖（1/8 去、1/11 晚班酷航回 — 與其他成員完全一致的雙欄排版） -->
+        <!-- 卡片 3：袖（1/8 去、1/11 晚班酷航回） -->
         <article class="cafe-card p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -916,40 +916,37 @@
       </section>
 
       <!-- ============================================================ -->
-      <!-- 分頁 7：公帳代墊（現金＋刷卡分帳結算）                       -->
+      <!-- 分頁 7：公帳代墊（全自動抓當下即時匯率 ＋ 現金/刷卡分帳）    -->
       <!-- ============================================================ -->
       <section id="page-expenses" class="page-section space-y-4">
         <div class="cafe-card p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">公帳代墊＆分帳結算</h2>
-              <p class="text-xs text-mocha mt-0.5">支援韓元現金、台幣與信用卡刷卡，自動抵銷算出最簡轉帳明細</p>
+              <p class="text-xs text-mocha mt-0.5">自動抓取當下即時匯率並鎖定每筆消費當下匯率，支援現金與刷卡分帳</p>
             </div>
             <button type="button" onclick="resetExpenses()" class="cafe-btn bg-cream px-3 py-1 text-xs font-medium text-mocha hover:text-espresso shrink-0 cursor-pointer">
               清空帳目
             </button>
           </div>
 
-          <!-- 匯率與手續費設定區 -->
-          <div class="cafe-subcard p-3.5 space-y-2.5">
-            <div class="text-xs font-bold text-espresso">💱 匯率＆刷卡手續費設定（自動換算為台幣 TWD 結算）</div>
-            <div class="grid grid-cols-3 gap-2 text-xs">
-              <div>
-                <label for="exp-cash-rate" class="block text-[10px] sm:text-[11px] text-mocha mb-1">現金匯率 (1 TWD=?KRW)</label>
-                <input id="exp-cash-rate" type="number" step="0.1" value="43.0" oninput="saveRatesAndRender()"
-                       class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+          <!-- 即時匯率自動同步看板（免手動輸入） -->
+          <div class="cafe-subcard p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-espresso">
+                <span>🌐 系統即時匯率：</span>
+                <span id="exp-live-rate-badge" class="px-2.5 py-0.5 rounded-full bg-destiBlue/20 border border-destiBlue/45 text-espresso">
+                  連線抓取中...
+                </span>
               </div>
-              <div>
-                <label for="exp-card-rate" class="block text-[10px] sm:text-[11px] text-mocha mb-1">刷卡匯率 (1 TWD=?KRW)</label>
-                <input id="exp-card-rate" type="number" step="0.1" value="43.5" oninput="saveRatesAndRender()"
-                       class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
-              </div>
-              <div>
-                <label for="exp-card-fee" class="block text-[10px] sm:text-[11px] text-mocha mb-1">海外刷卡手續費 (%)</label>
-                <input id="exp-card-fee" type="number" step="0.1" value="1.5" oninput="saveRatesAndRender()"
-                       class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso" />
+              <div id="exp-rate-updated-at" class="text-[11px] text-mocha">
+                刷卡將自動加計 1.5% 海外手續費，每筆皆鎖定輸入當下匯率
               </div>
             </div>
+            <button type="button" onclick="fetchLiveExchangeRate(true)"
+                    class="cafe-btn bg-white px-3 py-1.5 text-xs font-bold text-espresso shrink-0 hover:bg-oatmeal cursor-pointer">
+              🔄 更新即時匯率
+            </button>
           </div>
 
           <!-- 新增代墊款項表單 -->
@@ -979,7 +976,7 @@
                 <label for="exp-method" class="block text-[11px] text-mocha mb-1">付款方式</label>
                 <select id="exp-method" onchange="onExpMethodChange()" class="w-full bg-white border border-latte rounded-lg px-2 py-1.5 font-bold text-espresso focus:outline-none focus:border-espresso">
                   <option value="cash">💵 現金</option>
-                  <option value="card">💳 刷卡</option>
+                  <option value="card">💳 刷卡 (+1.5%)</option>
                 </select>
               </div>
               <div>
@@ -1031,7 +1028,7 @@
 
             <button type="button" onclick="addExpenseItem()"
                     class="w-full cafe-btn bg-espresso text-white py-2.5 text-xs sm:text-sm font-bold hover:bg-espresso/90 cursor-pointer">
-              ＋ 加入公帳明細
+              ＋ 依當下即時匯率加入公帳
             </button>
           </div>
 
@@ -1048,17 +1045,14 @@
               </button>
             </div>
 
-            <!-- 5人個人墊付 vs 應付淨額一覽 -->
             <div id="exp-member-balances" class="grid grid-cols-5 gap-1.5 text-center text-xs"></div>
-
-            <!-- 最簡轉帳路徑 -->
             <div id="exp-transfers-list" class="space-y-1.5 pt-1"></div>
           </div>
 
           <!-- 已記錄的代墊明細列表 -->
           <div class="space-y-2">
             <div class="flex items-center justify-between px-1">
-              <span class="text-xs font-bold text-espresso">🧾 已記錄消費明細</span>
+              <span class="text-xs font-bold text-espresso">🧾 已記錄消費明細（已鎖定輸入當下匯率）</span>
               <span id="exp-count-badge" class="text-[11px] text-mocha">共 0 筆</span>
             </div>
             <ul id="exp-records-list" class="space-y-2"></ul>
@@ -1108,6 +1102,11 @@
           sec.classList.remove('active');
         }
       });
+
+      // 切換到公帳代墊分頁時自動同步最新匯率
+      if (pageId === 'expenses') {
+        fetchLiveExchangeRate(false);
+      }
 
       if (updateHash && history.replaceState) {
         history.replaceState(null, '', pageId === 'hero' ? window.location.pathname : `#${pageId}`);
@@ -2001,11 +2000,13 @@
     }
 
     // ============================================================
-    // 6. 公帳代墊＆分帳結算模組（支援韓元/台幣、現金/刷卡）
+    // 6. 公帳代墊＆分帳結算模組（全自動抓當下即時匯率，無須手動輸入）
     // ============================================================
-    const EXP_STORAGE_KEY = 'dne_seoul_2027_expenses_v1';
-    const EXP_RATES_KEY = 'dne_seoul_2027_exp_rates_v1';
+    const EXP_STORAGE_KEY = 'dne_seoul_2027_expenses_v2';
+    const EXP_LIVE_CACHE_KEY = 'dne_seoul_2027_live_rate_cache_v1';
     const ALL_MEMBERS = ['忙', '令', '豆', '袖', '保'];
+    const CARD_FEE_PCT = 1.5; // 海外刷卡手續費固定 1.5%
+    let currentLiveKrwRate = 43.0; // 預設初始值，載入後立即自動抓取最新匯率
 
     function loadExpenses() {
       try {
@@ -2022,33 +2023,71 @@
       } catch (e) {}
     }
 
-    function loadRates() {
-      try {
-        const raw = localStorage.getItem(EXP_RATES_KEY);
-        return raw ? JSON.parse(raw) : { cashRate: 43.0, cardRate: 43.5, cardFee: 1.5 };
-      } catch (e) {
-        return { cashRate: 43.0, cardRate: 43.5, cardFee: 1.5 };
+    function updateRateDisplay(rate, timeStr, isFallback = false) {
+      currentLiveKrwRate = rate;
+      const badgeEl = document.getElementById('exp-live-rate-badge');
+      const timeEl = document.getElementById('exp-rate-updated-at');
+      if (badgeEl) {
+        badgeEl.textContent = `1 TWD ≈ ${rate.toFixed(2)} KRW`;
+      }
+      if (timeEl) {
+        timeEl.textContent = isFallback
+          ? `目前為離線備援匯率（刷卡自動計入 ${CARD_FEE_PCT}% 手續費）`
+          : `同步時間：${timeStr}｜刷卡自動計入 ${CARD_FEE_PCT}% 手續費`;
       }
     }
 
-    function saveRatesAndRender() {
-      const cashRate = Math.max(1, Number(document.getElementById('exp-cash-rate')?.value) || 43.0);
-      const cardRate = Math.max(1, Number(document.getElementById('exp-card-rate')?.value) || 43.5);
-      const cardFee = Math.max(0, Number(document.getElementById('exp-card-fee')?.value) || 0);
+    async function fetchLiveExchangeRate(manualClick = false) {
+      const badgeEl = document.getElementById('exp-live-rate-badge');
+      if (badgeEl && manualClick) {
+        badgeEl.textContent = '更新中...';
+      }
+
       try {
-        localStorage.setItem(EXP_RATES_KEY, JSON.stringify({ cashRate, cardRate, cardFee }));
-      } catch (e) {}
-      renderExpenses();
+        const res = await fetch('https://open.er-api.com/v6/latest/TWD');
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+        const krw = data?.rates?.KRW;
+        if (!krw || typeof krw !== 'number') throw new Error('Invalid rate');
+
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        try {
+          localStorage.setItem(EXP_LIVE_CACHE_KEY, JSON.stringify({ rate: krw, timeStr }));
+        } catch (e) {}
+
+        updateRateDisplay(krw, timeStr, false);
+        if (manualClick) {
+          showToast(`已更新最新即時匯率：1 TWD = ${krw.toFixed(2)} KRW`);
+        }
+      } catch (err) {
+        // 若網路暫時無法連線，讀取上次快取的即時匯率
+        try {
+          const cached = JSON.parse(localStorage.getItem(EXP_LIVE_CACHE_KEY) || 'null');
+          if (cached && cached.rate) {
+            updateRateDisplay(cached.rate, `${cached.timeStr} (快取)`, false);
+          } else {
+            updateRateDisplay(currentLiveKrwRate, '', true);
+          }
+        } catch (e) {
+          updateRateDisplay(currentLiveKrwRate, '', true);
+        }
+        if (manualClick) {
+          showToast('目前無法連線匯率伺服器，已使用最近一次快取匯率');
+        }
+      }
     }
 
     function initExpensesModule() {
-      const rates = loadRates();
-      const cashEl = document.getElementById('exp-cash-rate');
-      const cardEl = document.getElementById('exp-card-rate');
-      const feeEl = document.getElementById('exp-card-fee');
-      if (cashEl) cashEl.value = rates.cashRate;
-      if (cardEl) cardEl.value = rates.cardRate;
-      if (feeEl) feeEl.value = rates.cardFee;
+      // 先載入快取顯示，同時非同步抓最新匯率
+      try {
+        const cached = JSON.parse(localStorage.getItem(EXP_LIVE_CACHE_KEY) || 'null');
+        if (cached && cached.rate) {
+          updateRateDisplay(cached.rate, cached.timeStr, false);
+        }
+      } catch (e) {}
+      fetchLiveExchangeRate(false);
       renderExpenses();
     }
 
@@ -2066,18 +2105,20 @@
       });
     }
 
-    function calcItemTwd(item, rates) {
+    // 依據每筆消費當下鎖定的匯率換算台幣
+    function calcItemTwd(item) {
       if (item.currency === 'TWD') {
         return Math.round(item.amount);
       }
+      const lockedRate = item.rateAtEntry || currentLiveKrwRate || 43.0;
+      const baseTwd = item.amount / lockedRate;
       if (item.method === 'card') {
-        const baseTwd = item.amount / rates.cardRate;
-        return Math.round(baseTwd * (1 + rates.cardFee / 100));
+        return Math.round(baseTwd * (1 + CARD_FEE_PCT / 100));
       }
-      return Math.round(item.amount / rates.cashRate);
+      return Math.round(baseTwd);
     }
 
-    function addExpenseItem() {
+    async function addExpenseItem() {
       const titleEl = document.getElementById('exp-title');
       const payerEl = document.getElementById('exp-payer');
       const methodEl = document.getElementById('exp-method');
@@ -2108,6 +2149,12 @@
         return;
       }
 
+      // 新增消費當下再同步一次最新即時匯率，並鎖定存進該筆紀錄
+      await fetchLiveExchangeRate(false);
+
+      const now = new Date();
+      const recordedAt = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
       const list = loadExpenses();
       list.unshift({
         id: 'exp_' + Date.now(),
@@ -2116,14 +2163,16 @@
         method,
         currency,
         amount,
-        splitMembers
+        splitMembers,
+        rateAtEntry: Number(currentLiveKrwRate.toFixed(2)),
+        recordedAt
       });
       saveExpenses(list);
 
       if (titleEl) titleEl.value = '';
       if (amountEl) amountEl.value = '';
       renderExpenses();
-      showToast(`已新增「${title}」到公帳明細！`);
+      showToast(`已依即時匯率 ${currentLiveKrwRate.toFixed(2)} 新增「${title}」！`);
     }
 
     function deleteExpenseItem(id) {
@@ -2139,14 +2188,14 @@
       showToast('已清空所有公帳代墊紀錄');
     }
 
-    function computeSettlement(list, rates) {
+    function computeSettlement(list) {
       const paidMap = {};
       const owedMap = {};
       ALL_MEMBERS.forEach(m => { paidMap[m] = 0; owedMap[m] = 0; });
 
       let totalTwd = 0;
       list.forEach(item => {
-        const twd = calcItemTwd(item, rates);
+        const twd = calcItemTwd(item);
         totalTwd += twd;
         paidMap[item.payer] = (paidMap[item.payer] || 0) + twd;
 
@@ -2187,8 +2236,7 @@
 
     function renderExpenses() {
       const list = loadExpenses();
-      const rates = loadRates();
-      const { totalTwd, netMap, transfers } = computeSettlement(list, rates);
+      const { totalTwd, netMap, transfers } = computeSettlement(list);
 
       const totalEl = document.getElementById('exp-total-summary');
       const countEl = document.getElementById('exp-count-badge');
@@ -2215,7 +2263,7 @@
       }).join('');
 
       if (list.length === 0) {
-        transfersEl.innerHTML = `<div class="text-xs text-mocha text-center py-2 bg-cream rounded-xl border border-latte/70">尚未新增任何代墊項目，上方輸入後即自動計算分帳！</div>`;
+        transfersEl.innerHTML = `<div class="text-xs text-mocha text-center py-2 bg-cream rounded-xl border border-latte/70">尚未新增任何代墊項目，上方輸入後即自動抓即時匯率計算！</div>`;
       } else if (transfers.length === 0) {
         transfersEl.innerHTML = `<div class="text-xs font-bold text-espresso text-center py-2 bg-evaGreen/15 rounded-xl border border-evaGreen/40">🎉 所有成員收支已完全平衡，無須轉帳！</div>`;
       } else {
@@ -2235,10 +2283,15 @@
         recordsEl.innerHTML = '';
       } else {
         recordsEl.innerHTML = list.map(item => {
-          const twd = calcItemTwd(item, rates);
+          const twd = calcItemTwd(item);
           const methodBadge = item.method === 'card'
             ? `<span class="px-2 py-0.5 rounded-full bg-destiBlue/20 border border-destiBlue/40 text-[10px] font-bold text-espresso">💳 刷卡</span>`
             : `<span class="px-2 py-0.5 rounded-full bg-posterGold/25 border border-posterGold/55 text-[10px] font-bold text-espresso">💵 現金</span>`;
+
+          const rateInfo = item.currency === 'KRW'
+            ? `｜當時匯率 ${item.rateAtEntry || currentLiveKrwRate}${item.method === 'card' ? ' +1.5%' : ''}`
+            : '';
+
           const origAmountText = item.currency === 'KRW'
             ? `${item.amount.toLocaleString()} 韓元（約 NT$ ${twd.toLocaleString()}）`
             : `NT$ ${item.amount.toLocaleString()}`;
@@ -2252,7 +2305,10 @@
                   <span class="font-bold text-xs sm:text-sm text-espresso truncate">${item.title}</span>
                 </div>
                 <div class="text-xs font-bold text-espresso">${origAmountText}</div>
-                <div class="text-[11px] text-mocha">分攤人（${item.splitMembers.length}人）：${item.splitMembers.join('、')}</div>
+                <div class="text-[11px] text-mocha">
+                  分攤（${item.splitMembers.length}人）：${item.splitMembers.join('、')}${rateInfo}
+                  ${item.recordedAt ? ` · ${item.recordedAt}` : ''}
+                </div>
               </div>
               <button type="button" onclick="deleteExpenseItem('${item.id}')"
                       class="cafe-btn bg-white px-2.5 py-1 text-[11px] font-bold text-destiCoral hover:bg-destiCoral/10 shrink-0 cursor-pointer">
@@ -2270,18 +2326,18 @@
         showToast('目前沒有可複製的公帳紀錄喔！');
         return;
       }
-      const rates = loadRates();
-      const { totalTwd, transfers } = computeSettlement(list, rates);
+      const { totalTwd, transfers } = computeSettlement(list);
 
       const lines = [
         `🧾 2027 首爾 D&ESTIVAL 之旅｜公帳代墊結算明細`,
-        `（現金匯率 ${rates.cashRate}｜刷卡匯率 ${rates.cardRate}＋手續費 ${rates.cardFee}%）`,
+        `（每筆皆依消費當下即時匯率換算，刷卡含 ${CARD_FEE_PCT}% 海外手續費）`,
         `總支出折合：NT$ ${totalTwd.toLocaleString()}`,
         `-------------------------`,
         ...list.map(item => {
-          const twd = calcItemTwd(item, rates);
-          const mLabel = item.method === 'card' ? '刷卡' : '現金';
-          return `• ${item.title}：${item.payer} 先墊 ${item.amount.toLocaleString()} ${item.currency}（${mLabel}，約 NT$ ${twd.toLocaleString()}）｜${item.splitMembers.join('、')} 平分`;
+          const twd = calcItemTwd(item);
+          const mLabel = item.method === 'card' ? `刷卡/匯率${item.rateAtEntry}` : `現金/匯率${item.rateAtEntry}`;
+          const detailTag = item.currency === 'KRW' ? `（${mLabel}，約 NT$ ${twd.toLocaleString()}）` : `（台幣）`;
+          return `• ${item.title}：${item.payer} 先墊 ${item.amount.toLocaleString()} ${item.currency}${detailTag}｜${item.splitMembers.join('、')} 平分`;
         }),
         `-------------------------`,
         `💰 最終轉帳建議：`
